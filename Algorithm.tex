@@ -1,0 +1,2065 @@
+\documentclass[12pt, letterpaper]{amsart}
+\usepackage[left=1in,right=1in,bottom=0.5in,top=0.8in]{geometry}
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{epstopdf}
+\usepackage[pdfpagelabels,hyperindex]{hyperref}
+\usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{blindtext}
+\usepackage{enumitem}
+
+
+
+\hypersetup{
+pdftitle={Introduction to Algorithm},
+pdfauthor={Hojune Lee},
+}
+
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+\DeclareRobustCommand{\stirling}{\genfrac\{\}{0pt}{}}
+\newtheorem{thm}{Theorem}[subsection]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{quest}[thm]{Question}
+\newtheorem{ppty}[thm]{Property}
+\newtheorem{ppties}[thm]{Properties}
+\newtheorem{axiom}[thm]{Axiom}
+\newtheorem{claim}[thm]{Claim}
+\newtheorem{prob}[thm]{Problem}
+
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{defns}[thm]{Definitions}
+\newtheorem{con}[thm]{Construction}
+\newtheorem{exmp}[thm]{Example}
+\newtheorem{exmps}[thm]{Examples}
+\newtheorem{notn}[thm]{Notation}
+\newtheorem{notns}[thm]{Notations}
+\newtheorem{addm}[thm]{Addendum}
+\newtheorem{exer}[thm]{Exercise}
+\newtheorem{limit}[thm]{Limitation}
+
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{rems}[thm]{Remarks}
+\newtheorem{warn}[thm]{Warning}
+\newtheorem{sch}[thm]{Scholium}
+
+
+% newcommand bb
+    \newcommand{\BA}{{\mathbb {A}}} \newcommand{\BB}{{\mathbb {B}}}
+    \newcommand{\BC}{{\mathbb {C}}} \newcommand{\BD}{{\mathbb {D}}}
+    \newcommand{\BE}{{\mathbb {E}}} \newcommand{\BF}{{\mathbb {F}}}
+    \newcommand{\BG}{{\mathbb {G}}} \newcommand{\BH}{{\mathbb {H}}}
+    \newcommand{\BI}{{\mathbb {I}}} \newcommand{\BJ}{{\mathbb {J}}}
+    \newcommand{\BK}{{\mathbb {U}}} \newcommand{\BL}{{\mathbb {L}}}
+    \newcommand{\BM}{{\mathbb {M}}} \newcommand{\BN}{{\mathbb {N}}}
+    \newcommand{\BO}{{\mathbb {O}}} \newcommand{\BP}{{\mathbb {P}}}
+    \newcommand{\BQ}{{\mathbb {Q}}} \newcommand{\BR}{{\mathbb {R}}}
+    \newcommand{\BS}{{\mathbb {S}}} \newcommand{\BT}{{\mathbb {T}}}
+    \newcommand{\BU}{{\mathbb {U}}} \newcommand{\BV}{{\mathbb {V}}}
+    \newcommand{\BW}{{\mathbb {W}}} \newcommand{\BX}{{\mathbb {X}}}
+    \newcommand{\BY}{{\mathbb {Y}}} \newcommand{\BZ}{{\mathbb {Z}}}
+
+% newcommand  scr
+    \newcommand{\sA}{{\mathscr {A}}} \newcommand{\sB}{{\mathscr {B}}}
+    \newcommand{\sC}{{\mathscr {C}}} \newcommand{\sD}{{\mathscr {D}}}
+    \newcommand{\sE}{{\mathscr {E}}} \newcommand{\sF}{{\mathscr {F}}}
+    \newcommand{\sG}{{\mathscr {G}}} \newcommand{\sH}{{\mathscr {H}}}
+    \newcommand{\sI}{{\mathscr {I}}} \newcommand{\sJ}{{\mathscr {J}}}
+    \newcommand{\sK}{{\mathscr {K}}} \newcommand{\sL}{{\mathscr {L}}}
+    \newcommand{\sN}{{\mathscr {N}}} \newcommand{\sM}{{\mathscr {M}}}
+    \newcommand{\sO}{{\mathscr {O}}} \newcommand{\sP}{{\mathscr {P}}}
+    \newcommand{\sQ}{{\mathscr {Q}}} \newcommand{\sR}{{\mathscr {R}}}
+    \newcommand{\sS}{{\mathscr {S}}} \newcommand{\sT}{{\mathscr {T}}}
+    \newcommand{\sU}{{\mathscr {U}}} \newcommand{\sV}{{\mathscr {V}}}
+    \newcommand{\sW}{{\mathscr {W}}} \newcommand{\sX}{{\mathscr {X}}}
+    \newcommand{\sY}{{\mathscr {Y}}} \newcommand{\sZ}{{\mathscr {Z}}}
+
+
+% newcommand cal
+    \newcommand{\CA}{{\mathcal {A}}} \newcommand{\CB}{{\mathcal {B}}}
+    \newcommand{\CC}{{\mathcal {C}}} \newcommand{\CD}{{\mathcal {D}}}
+    \newcommand{\CE}{{\mathcal {E}}} \newcommand{\CF}{{\mathcal {F}}}
+    \newcommand{\CG}{{\mathcal {G}}} \newcommand{\CH}{{\mathcal {H}}}
+    \newcommand{\CI}{{\mathcal {I}}} \newcommand{\CJ}{{\mathcal {J}}}
+    \newcommand{\CK}{{\mathcal {K}}} \newcommand{\CL}{{\mathcal {L}}}
+    \newcommand{\CM}{{\mathcal {M}}} \newcommand{\CN}{{\mathcal {N}}}
+    \newcommand{\CO}{{\mathcal {O}}} \newcommand{\CP}{{\mathcal {P}}}
+    \newcommand{\CQ}{{\mathcal {Q}}} \newcommand{\CR}{{\mathcal {R}}}
+    \newcommand{\CS}{{\mathcal {S}}} \newcommand{\CT}{{\mathcal {T}}}
+    \newcommand{\CU}{{\mathcal {U}}} \newcommand{\CV}{{\mathcal {V}}}
+    \newcommand{\CW}{{\mathcal {W}}} \newcommand{\CX}{{\mathcal {X}}}
+    \newcommand{\CY}{{\mathcal {Y}}} \newcommand{\CZ}{{\mathcal {Z}}}
+
+    % newcommand frak
+     \newcommand{\fa}{{\mathfrak{a}}}  \newcommand{\fb}{{\mathfrak{b}}}
+     \newcommand{\fc}{{\mathfrak{c}}}  \newcommand{\fd}{{\mathfrak{d}}}
+     \newcommand{\fe}{{\mathfrak{e}}}  \newcommand{\ff}{{\mathfrak{f}}}
+     \newcommand{\fg}{{\mathfrak{g}}}  \newcommand{\fh}{{\mathfrak{h}}}
+     \newcommand{\fii}{{\mathfrak{i}}}  \newcommand{\fj}{{\mathfrak{j}}}
+     \newcommand{\fk}{{\mathfrak{m}}}  \newcommand{\fl}{{\mathfrak{l}}}
+     \newcommand{\fm}{{\mathfrak{m}}}  \newcommand{\fn}{{\mathfrak{n}}}
+     \newcommand{\fo}{{\mathfrak{o}}}  \newcommand{\fp}{{\mathfrak{p}}}
+     \newcommand{\fq}{{\mathfrak{q}}}  \newcommand{\fr}{{\mathfrak{r}}}
+     \newcommand{\fs}{{\mathfrak{s}}}  \newcommand{\ft}{{\mathfrak{t}}}
+     \newcommand{\fu}{{\mathfrak{u}}}  \newcommand{\fv}{{\mathfrak{v}}}
+     \newcommand{\fw}{{\mathfrak{w}}}  \newcommand{\fx}{{\mathfrak{x}}}
+     \newcommand{\fy}{{\mathfrak{y}}}  \newcommand{\fz}{{\mathfrak{z}}}
+
+    \newcommand{\fA}{{\mathfrak{A}}}  \newcommand{\fB}{{\mathfrak{B}}}
+     \newcommand{\fC}{{\mathfrak{C}}}  \newcommand{\fD}{{\mathfrak{D}}}
+     \newcommand{\fE}{{\mathfrak{E}}}  \newcommand{\fF}{{\mathfrak{F}}}
+     \newcommand{\fG}{{\mathfrak{G}}}  \newcommand{\fH}{{\mathfrak{H}}}
+     \newcommand{\fI}{{\mathfrak{I}}}  \newcommand{\fJ}{{\mathfrak{J}}}
+     \newcommand{\fK}{{\mathfrak{K}}}  \newcommand{\fL}{{\mathfrak{L}}}
+     \newcommand{\fM}{{\mathfrak{M}}}  \newcommand{\fN}{{\mathfrak{N}}}
+     \newcommand{\fO}{{\mathfrak{O}}}  \newcommand{\fP}{{\mathfrak{P}}}
+     \newcommand{\fQ}{{\mathfrak{Q}}}  \newcommand{\fR}{{\mathfrak{R}}}
+     \newcommand{\fS}{{\mathfrak{S}}}  \newcommand{\fT}{{\mathfrak{T}}}
+     \newcommand{\fU}{{\mathfrak{U}}}  \newcommand{\fV}{{\mathfrak{V}}}
+     \newcommand{\fW}{{\mathfrak{W}}}  \newcommand{\fX}{{\mathfrak{X}}}
+     \newcommand{\fY}{{\mathfrak{Y}}}  \newcommand{\fZ}{{\mathfrak{Z}}}
+
+
+
+ % newcommand :rm
+     \newcommand{\RA}{{\mathrm {A}}} \newcommand{\RB}{{\mathrm {B}}}
+    \newcommand{\RC}{{\mathrm {C}}} \newcommand{\RD}{{\mathrm {D}}}
+    \newcommand{\RE}{{\mathrm {E}}} \newcommand{\RF}{{\mathrm {F}}}
+    \newcommand{\RG}{{\mathrm {G}}} \newcommand{\RH}{{\mathrm {H}}}
+    \newcommand{\RI}{{\mathrm {I}}} \newcommand{\RJ}{{\mathrm {J}}}
+    \newcommand{\RK}{{\mathrm {K}}} \newcommand{\RL}{{\mathrm {L}}}
+    \newcommand{\RM}{{\mathrm {M}}} \newcommand{\RN}{{\mathrm {N}}}
+    \newcommand{\RO}{{\mathrm {O}}} \newcommand{\RP}{{\mathrm {P}}}
+    \newcommand{\RQ}{{\mathrm {Q}}} \newcommand{\RR}{{\mathrm {R}}}
+    \newcommand{\RS}{{\mathrm {S}}} \newcommand{\RT}{{\mathrm {T}}}
+    \newcommand{\RU}{{\mathrm {U}}} \newcommand{\RV}{{\mathrm {V}}}
+    \newcommand{\RW}{{\mathrm {W}}} \newcommand{\RX}{{\mathrm {X}}}
+    \newcommand{\RY}{{\mathrm {Y}}} \newcommand{\RZ}{{\mathrm {Z}}}
+
+    \newcommand{\Ad}{{\mathrm{Ad}}} \newcommand{\Aut}{{\mathrm{Aut}}}
+    \newcommand{\Br}{{\mathrm{Br}}} \newcommand{\Ch}{{\mathrm{Ch}}}
+    \newcommand{\cod}{{\mathrm{cod}}} \newcommand{\cont}{{\mathrm{cont}}}
+    \newcommand{\cl}{{\mathrm{cl}}}   \newcommand{\Cl}{{\mathrm{Cl}}}
+    \newcommand{\disc}{{\mathrm{disc}}}\newcommand{\Eis}{{\mathrm{Eis}}}
+    \newcommand{\Div}{{\mathrm{Div}}} \renewcommand{\div}{{\mathrm{div}}}
+    \newcommand{\End}{{\mathrm{End}}} \newcommand{\Frob}{{\mathrm{Frob}}}
+    \newcommand{\Gal}{{\mathrm{Gal}}} \newcommand{\GL}{{\mathrm{GL}}}
+    \newcommand{\Hom}{{\mathrm{Hom}}} \renewcommand{\Im}{{\mathrm{Im}}}
+    \newcommand{\Ind}{{\mathrm{Ind}}} \newcommand{\ind}{{\mathrm{ind}}}
+    \newcommand{\inv}{{\mathrm{inv}}}
+    \newcommand{\Isom}{{\mathrm{Isom}}} \newcommand{\Jac}{{\mathrm{Jac}}}
+    \newcommand{\ad}{{\mathrm{ad}}}  \newcommand{\Tr}{{\mathrm{Tr}}}
+    \newcommand{\Ker}{{\mathrm{Ker}}} \newcommand{\Ros}{{\mathrm{Ros}}}
+    \newcommand{\Lie}{{\mathrm{Lie}}} \newcommand{\Hol}{{\mathrm{Hol}}}
+
+    \newcommand{\cyc}{{\mathrm{cyc}}}\newcommand{\id}{{\mathrm{id}}}
+    \newcommand{\new}{{\mathrm{new}}} \newcommand{\NS}{{\mathrm{NS}}}
+    \newcommand{\ord}{{\mathrm{ord}}} \newcommand{\rank}{{\mathrm{rank}}}
+    \newcommand{\PGL}{{\mathrm{PGL}}} \newcommand{\Pic}{\mathrm{Pic}}
+    \newcommand{\cond}{\mathrm{cond}} \newcommand{\Is}{{\mathrm{Is}}}
+    \renewcommand{\Re}{{\mathrm{Re}}} \newcommand{\reg}{{\mathrm{reg}}}
+    \newcommand{\Res}{{\mathrm{Res}}} \newcommand{\Sel}{{\mathrm{Sel}}}
+    \newcommand{\RTr}{{\mathrm{Tr}}} \newcommand{\alg}{{\mathrm{alg}}}
+    \newcommand{\PSL}{{\mathrm{PSL}}}
+
+\newcommand{\coker}{{\mathrm{coker}}}
+\newcommand{\val}{{\mathrm{val}}} \newcommand{\sign}{{\mathrm{sign}}}
+\newcommand{\mult}{{\mathrm{mult}}} \newcommand{\Vol}{{\mathrm{Vol}}}
+\newcommand{\Meas}{{\mathrm{Meas}}}\renewcommand{\mod}{\ \mathrm{mod}\ }
+\newcommand{\Ann}{\mathrm{Ann}}
+\newcommand{\Tor}{\mathrm{Tor}}
+\newcommand{\Supp}{\mathrm{Supp}}\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Max}{\mathrm{Max}}
+\newcommand{\Coker}{\mathrm{Coker}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\Irr}{\mathrm{Irr}}\newcommand{\Inf}{\mathrm{Inf}}\newcommand{\Sup}{\mathrm{Sup}}
+\newcommand{\rk}{\mathrm{rk}}\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\Sim}{{\mathrm{Sim}}} \newcommand{\SL}{{\mathrm{SL}}}
+\newcommand{\Spec}{{\mathrm{Spec}}} \newcommand{\SO}{{\mathrm{SO}}}
+\newcommand{\SU}{{\mathrm{SU}}} \newcommand{\Sym}{{\mathrm{Sym}}}
+\newcommand{\sgn}{{\mathrm{sgn}}} \newcommand{\tr}{{\mathrm{tr}}}
+\newcommand{\tor}{{\mathrm{tor}}}  \newcommand{\ur}{{\mathrm{ur}}}
+\newcommand{\vol}{{\mathrm{vol}}}  \newcommand{\ab}{{\mathrm{ab}}}
+\newcommand{\Sh}{{\mathrm{Sh}}} \newcommand{\Ell}{{\mathrm{Ell}}}
+\newcommand{\Char}{{\mathrm{Char}}}\newcommand{\Tate}{{\mathrm{Tate}}}
+\newcommand{\corank}{{\mathrm{corank}}} \newcommand{\Cond}{{\mathrm{Cond}}}
+\newcommand{\Inn}{{\mathrm{Inn}}} \newcommand{\Spf}{{\mathrm{Spf}}}
+\newcommand{\Mat}{{\mathrm{Mat}}}
+
+
+    \font\cyr=wncyr10  \newcommand{\Sha}{\hbox{\cyr X}}
+    \newcommand{\wt}{\widetilde} \newcommand{\wh}{\widehat} \newcommand{\ck}{\check}
+    \newcommand{\pp}{\frac{\partial\bar\partial}{\pi i}}
+    \newcommand{\pair}[1]{\langle {#1} \rangle}
+    \newcommand{\wpair}[1]{\left\{{#1}\right\}}
+    \newcommand{\intn}[1]{\left( {#1} \right)}
+    \newcommand{\norm}[1]{\|{#1}\|}
+    \newcommand{\sfrac}[2]{\left( \frac {#1}{#2}\right)}
+    \newcommand{\ds}{\displaystyle}
+    \newcommand{\ov}{\overline}
+    \newcommand{\Gros}{Gr\"{o}ssencharaktere}
+    \newcommand{\incl}{\hookrightarrow}
+    \newcommand{\lra}{\longrightarrow}
+     \newcommand{\ra}{\rightarrow}
+    \newcommand{\imp}{\Longrightarrow}
+    \newcommand{\lto}{\longmapsto}
+    \newcommand{\bs}{\backslash}
+    \newcommand{\nequiv}{\equiv\hspace{-7.8pt}/}
+    \theoremstyle{plain}
+
+
+\definecolor{energy}{RGB}{114,0,172}
+\definecolor{freq}{RGB}{45,177,93}
+\definecolor{spin}{RGB}{251,0,29}
+\definecolor{signal}{RGB}{203,23,206}
+\definecolor{circle}{RGB}{217,86,16}
+\definecolor{average}{RGB}{203,23,206}
+\newcommand{\K}{\operatornamewithlimits{K}}
+\colorlet{shadecolor}{gray!20}
+\pgfplotsset{compat=1.9}
+\def\N{10}
+\def\M{4}
+\usepgflibrary{fpu}
+
+
+\def\upint{\mathchoice%
+    {\mkern13mu\overline{\vphantom{\intop}\mkern7mu}\mkern-20mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+  \int}
+\def\lowint{\mkern3mu\underline{\vphantom{\intop}\mkern7mu}\mkern-10mu\int}
+
+
+
+\makeatletter
+\let\c@equation\c@thm
+\raggedbottom
+\makeatother
+\numberwithin{equation}{section}
+%--------Meta Data: Fill in your info------
+\author[Hojune Lee]{Hojune Lee,\ \ 20210541}
+
+\title{Introduction to Algorithm}
+\begin{document}
+\begin{abstract}
+    Introduction to Algorithm(CS300) course in KAIST.
+\end{abstract}
+
+
+\maketitle
+
+\tableofcontents
+
+
+\section{Recurrence}
+
+\vspace{5mm}
+\noindent \textbf{\Large{Solving Recurrences}}
+
+\vspace{5mm}
+\noindent\textbf{I. Solving by Unrolling}
+
+\vspace{5mm}
+\noindent\textbf{Example :} Selection Sort without algorithm. For each step, find smallest element and put in the leftmost, then recursively repeat this for remainder array. Here, we know that find the smallest array needs $\Theta (n) = cn$, hence
+
+\[T(n) = cn + T(n-1) = cn + c(n-1) + c(n-2) + \dots + c\]
+\\
+Here, top $n/2$ terms are at least $cn/2$, so 
+
+\[(n/2)(cn/2) \leq T(n) \leq cn^2\]
+\\
+It implies that $T(n) = \Theta(n^2)$.
+
+\vspace{20mm}
+\noindent\textbf{II. Substitution Method}
+
+\vspace{5mm}
+\noindent \textbf{Main Idea :} Guess the form of solution and Use mathematical induction.
+
+\vspace{5mm}
+\noindent\textbf{Example :} Let $T(n) = 4T(n/2) + n T(1) = \Theta(1)$. Guess that $T(n) = O(n^3)$. Here, our claim is that $T(n) \leq cn^3$ and prove this. Assume that $T(k) \leq ck^3 , \forall k < n$
+
+\[T(n) = 4T(n/2) + n \leq 4c\left(\frac{n}{2}\right)^3 + n = \frac{cn^3}{2} + n = cn^3 - \left(\frac{cn^3}{2} - n\right) \leq cn^3 \]
+\\
+Last is possible when $\frac{cn^3}{2} - n > 0$, then $c \geq 2, n \geq 1$. $c$ is arbitrary.
+
+\vspace{5mm}
+\noindent \textbf{Remind} : $c$ is arbitrary, but fixed when we assume and claim that. So, if we can't prove with those $c$ alone, \underline{Strengthen the inductive hypothesis by subtracting a low-order term}: 
+
+$$T(k) \leq c_1 k^2 - c_2 k$$
+\\
+In this case for same example, 
+
+\[T(n) = 4T\left(n/2\right) + n \leq 4\left[c_1\left(\frac{n}{2}\right)^2 - c_2 \frac{n}{2}\right] + n = c_1n^2 - 2c_2n + n\] 
+
+\[\qquad \qquad \qquad \quad = c_1 n^2 - c_2 n - (c_2 n - n) \leq c_1 n^2 - c_2 n\]
+\\
+Last is possible when $c_2 > 1$, and choose $c_1$ : as enough as satisfy initial conditions. By this, we show upper-bound and lower-bound one-by-one, and construct $\Theta$ - bound.
+
+
+\vspace{20mm}
+\noindent\textbf{III. Recursion Tree Method}
+
+\vspace{5mm}
+\noindent\textbf{Main Idea :} We can represent recursion by using tree.
+
+\vspace{5mm}
+Each vertices has Cost of Single Sub-problem ( Each call cost ), then its leaf has constant cost $c$, if size less than threshold. So, the total cost is sum of all vertices' cost.
+
+\vspace{5mm}
+\noindent\textbf{Example :} $T(n) = T(n/4) + T(n/2) + n^2$
+
+\vspace{5mm}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figure1_CS300_LecNote.jpeg}
+    \caption{Example for Recursion Tree.}
+\end{figure}
+
+
+\vspace{20mm}
+
+\noindent\textbf{IV. Master Theorem}
+
+\vspace{5mm}
+\begin{thm} 
+$a \geq 1, b > 1, f(n) > 0, T(n)$ is recurrence relation of cost of form :
+
+$$T(n) = aT(n/b) + f(n)$$
+
+\vspace{5mm}
+\begin{enumerate}
+    \item [\underline{Case 1.}] If $\exists \epsilon > 0 , f(n) = O(n^{\log_{b}{a-\epsilon}})$ then $T(n) = \Theta(n^{\log_b{a}})$.
+    \item [\underline{Case 2.}] If $\exists k \geq 0, f(n) = \Theta(n^{\log_b{a}}\log^k{n})$, then $T(n) = \Theta(n^{\log_b{a}}\log^{k+1}(n))$.
+    \item [\underline{Case 3.}] If $\exists \epsilon > 0 , f(n) = \Omega(n^{\log_{b}{a + \epsilon}})$ and $f(n)$ satisfy that $\exists c < 1 ~s.t. ~af(n/b) \leq cf(n)$ for all sufficiently large $n$, then $T(n) = \Theta(f(n))$.
+\end{enumerate}
+\end{thm}
+
+\vspace{5mm}
+Analysis. Case 1 : Cost is Dominated by leaves' cost. Case 2 : $f(n) , n^{log_b(a)}$ = number of leaves, grows similarly, so multiply by log - factor. Case 3 : Cost is Dominated by Root. 
+
+
+\newpage
+
+\section{Divide and Conquer}
+
+\vspace{5mm}
+\noindent\textbf{Main Idea :} Divide into sub-problems , and Merge them again.
+
+\vspace{5mm}
+\noindent\textbf{Example :} Multiplication. If we implement multiplication by just sum iterative, then $\Theta(2^n)$ additions. $n$ is number of bits bound. How to divide multiplication into sub-problems? 
+
+\vspace{10mm}
+\noindent\textbf{I. Karatsuba Algorithm}
+
+\vspace{5mm}
+Suppose that $X, Y$ is two $n$-bit numbers, then we can divide them by using half bits of each as following: 
+
+$$X = 2^{n/2}A + B,\quad Y = 2^{n/2}C + D$$
+\\
+According to Karatsuba,
+
+$$XY = 2^n AC + 2^{n/2} (BC + AD) + BD\qquad \qquad \qquad $$
+
+$$\qquad \qquad \qquad= (2^n - 2^{n/2})AC + 2^{n/2}(A+B)(C+D) + (1-2^{n/2})BD$$
+\\
+By here, we just multiple 3 times of their half bits. So, we can reduce the sub-problems by 3. Then 
+
+\[\qquad \qquad \qquad \qquad \quad T(n) = 3T(n/2) + cn\quad \Rightarrow\quad T(n) = O(n^{\log_{2}{3}})\qquad  (\because \text{Theorem 1.0.1}).\]
+
+
+\vspace{10mm}
+\noindent For another example : \textbf{Matrix Multiplication.}
+
+\vspace{5mm}
+The standard algorithm is 3-for clause.
+
+$$\sum a_{ik}b_{kj} = c_{ij}$$
+\\
+We can divide $n\times n$ matrix, into 4 sub-matrix, each ($n/2$) by ($n/2$). Then, 
+
+$$C = [r, s : t, u],\quad A = [a, b : c, d] ,\quad B = [e, f : g, h]$$
+\\
+Then $r = ae + bg,\ s = af + bh,\ t = ce + dg, u = cf + dh$ and merge them : 8 mults of $n/2$ problems, and 4 adds of $n/2$ problems. Then,
+
+$$T(n) = 8T(n/2) + \Theta(n^2)$$
+\\
+because add needs $cn^2$ times. According to Strassen, we can reduce this by 7 mults of $n/2$ problems. Then we get 
+
+\[T(n) = 7T(n/2) + \Theta(n^2)\] 
+\\
+We can also reduce the time for powering a number : 
+
+\[a^n = a^{\lfloor n/2 \rfloor} \times a^{\lfloor n/2 \rfloor}\]
+\\
+This makes
+
+$$T(n) = \Theta(\log{n}).$$
+
+
+
+\newpage
+
+\section{Quick-sort} 
+
+\vspace{5mm}
+It is in-place sorting : save memory.
+
+\vspace{5mm}
+\begin{defn}
+    Quick sort Algorithm.
+    \begin{enumerate}[leftmargin = 15pt]
+        \item [1.] Divide : Partition the array into 2 sub-arrays with using pivot $x$. Then we get
+        
+        \[A = A_1 ~: ~x ~: ~A_2 , ~~~~\forall a_1 \in A_1 , a_1 \leq x , \forall a_2 \in A_2 \geq x\]
+        
+        \vspace{5mm}
+        \item [2.] Conquer : Recursive sort for $A_1, A_2$ again. 
+        \item [3.] Combine : Merge them again.
+    \end{enumerate}
+\end{defn}
+\vspace{5mm}
+\begin{algorithm}
+\caption{Partition algorithm}\label{Partition}
+\begin{algorithmic}[1]
+\Procedure{Partition}{$A, p, q$}\Comment{A[p .. q]}
+   \State $x \gets A[p]$\Comment{Pivot}
+   \State $i \gets p$
+   \For{$j \gets p + 1$ , $q$}
+      \If{$A[j] \leq x$} 
+      \State $i \gets i + 1$
+      \State exchange($A[i] , A[j]$)
+      \EndIf
+   \EndFor
+   \State exchange($A[p], A[i]$)
+   \State \Return $i$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{5mm}
+Running time is $O(n)$ and we choose pivot to the first element of $A$.
+\vspace{5mm}
+\begin{algorithm}
+\caption{Quicksort algorithm}
+\begin{algorithmic}[1]
+\Procedure{Quicksort}{$A, p, r$}
+   \If{$p < r$}
+   \State $q \gets Partition(A, p, r)$
+   \State $Quicksort(A, p, q-1)$
+   \State $Quicksort(A, q+1, r)$
+   \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{5mm}
+For worst case, if $A$ is already sorted, it cause worst case : $\Theta(n^2)$. Because partition does not change anything, and recursion on remain $n-1$ parts. How about best cases? In this case, Partition splits the array evenly always. 
+
+\[T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)\]
+\\
+How about others?
+
+\vspace{5mm}
+\noindent \textbf{Randomized Quicksort}
+
+\vspace{5mm}
+Key Idea is Partition around a random element. How can we analysis this? We can assume that $T(n)$ be the random variable of Running time of Randomized Quicksort, assuming random numbers are independent. 
+
+$$X_k=\left\{{\begin{array}{cc}
+    1 & \text{If Partition Generates $k:n-k-1$ split,} \\
+    0 & \text{Otherwise.}
+\end{array}}\right.$$
+\\
+Then since we assume splits are equally likely, so $E[X_k] = P(X_k = 1) = 1/n$. Then,
+
+$$T(n)=\left\{\begin{array}{cc}
+    T(0) + T(n-1) + \Theta(n) & \text{if\ \ } 0 : n-1\ \text{split} \\
+    T(1) + T(n-2) + \Theta(n) & \text{if\ \ } 1 : n-2\ \text{split} \\
+    \vdots & \\
+    T(n-1) + T(0) + \Theta(n) & \text{if\ \ } n-1 : 0\ \text{split} \\
+\end{array} \right.$$
+
+$$T(n) = \sum_{k=0}^{n-1}{X_k(T(k) + T(n-k-1) + \Theta(n))}$$
+\\
+So, since we want to get average running time for randomized quick sort, 
+
+$$\ \ E(T(n)) = E\left[\sum\limits_{k=0}^{n-1}X_k(T(k) + T(n-k-1) + \Theta(n))\right]$$
+
+$$ \qquad \qquad = \sum\limits_{k=0}^{n-1}E[X_k(T(k) + T(n-k-1) + \Theta(n))]$$
+
+$$ \qquad \qquad \quad \ = \sum\limits_{k=0}^{n-1}E[X_k]E[(T(k) + T(n-k-1) + \Theta(n))]$$
+
+$$\qquad \quad \ \ = \sum\limits_{k=0}^{n-1}\frac{1}{n}E[(T(k) + T(n-k-1) + \Theta(n))]$$
+
+$$ = \sum\limits_{k=0}^{n-1}\frac{1}{n}E[2T(k) + \Theta(n))] \qquad \quad $$
+
+$$ = \frac{2}{n}\sum\limits_{k=1}^{n-1}E[T(k)] + \Theta(n)\qquad \quad \ \ $$
+\\
+Here, we can analysis further , by suppose that $E[T(n)] \leq an\log{n}$
+\\
+\begin{lem}
+\[\sum\limits_{k=2}^{n-1} k\log{k} \leq \frac{1}{2}n^2\log{n} - \frac{1}{8}n^2\]
+\end{lem}
+
+\vspace{5mm}
+\noindent Then, 
+
+\[E[T(n)] \leq \frac{2a}{n}\left(\frac{1}{2}n^2\log{n} - \frac{1}{8}n^2\right) + \Theta(n) = an\log{n} - \left(\frac{an}{4} - \Theta(n)\right) \leq an\log{n}\]
+
+
+
+\newpage
+
+
+\section{Lower Bound}
+\vspace{5mm}
+\noindent \textbf{Notation} $T_A(X)$ : Running time of algorithm $A$ given input $X$. Here, we can  measure worst-case running time for size of input $X$, 
+
+$$T_A(n) \coloneqq \max_{|X|=n}{T_A(X)}.$$
+
+\begin{defn}
+    For a Problem $\Pi$, \textbf{worst case complexity of $\Pi$} is : 
+
+    $$T_{\Pi}(n)\coloneqq \min_{\text{A solves $\Pi$}}{T_A(n)} = \min_{\text{A solves $\Pi$}}{\left(\max_{|X|=n}{T_A(X)}\right)}.$$
+    \\
+    By this way, we can say that $T_{\Pi}(n)$ is lower bound of $T_A(n)$. If an algorithm $A$ is faster, then it is closed to $T_{\Pi}(n)$. 
+\end{defn}
+\vspace{5mm}
+This definition is used to determine what problem is hard. So, if we want to get $T_{\Pi}(n) = \Omega(f(n))$, we must show that every algorithm solves $\Pi$ has worst-case running time at least $\Omega(f(n))$, or there are not algorithm $A$ s.t. solve $\Pi$ by $o(f(n))$ time.
+
+\vspace{10mm}
+\noindent\textbf{Decision Tree Model}
+
+\vspace{5mm}
+We call $T$ be the decision tree, when its leaves are output results, and internal vertices are labeled by a Query ( Question s.t. distinguish input ) , and edges are labeled by possible answer. It seems like DFA and Heap structure.
+
+\vspace{5mm}
+\begin{defn}
+Running time of decision tree algorithm = number of queries in the path, from root to such leaf. decision tree can be generalized, binary to $k$-ary , ( $k$ = number of possible outputs ). And for each internal vertices' query, its answer must be exact. If problem has $N$ possible distinct outputs, then $T$ has $N$ leaf vertices. By here, the depth of decision tree must be $\log_k{N} \leq d(T) \leq \log_2{N} , \Omega(\log N)$
+\end{defn}
+
+\vspace{5mm}
+Then what is the Lower Bounds for Sorting?
+
+\vspace{5mm}
+\noindent \textbf{Axiom 1} : All sorts seen so far are comparison sorts.
+
+\noindent \textbf{Axiom 2} : To examine all the input, we need $\Omega(n)$.
+
+\vspace{5mm}
+Axiom 1 implies that all sort seen $\Omega(n\log{n})$. Then, is $O(n\log{n})$ the best we can do?
+
+\vspace{5mm}
+\begin{thm}
+    Any comparison sort algorithm requires $\Omega(n\log{n})$ comparisons in the worst case. 
+\end{thm}
+\begin{proof}
+    There are $l \geq n!$ leaves on the decision tree, because every permutation appears at least once. And clearly, any binary tree of height $h$ has $\leq 2^h$ leaves. It implies that $n! \leq l \leq 2^h$. So, $h \geq \log{n!} = \Theta(n\log{n})$ , this is because : 
+
+    \[n! = \left(\frac{n}{e}\right)^n \sqrt{2\pi n}\left(1 + \Theta(\frac{1}{n})\right) > \left(\frac{n}{e}\right)^n\]
+    \\
+    This is Stirling's Approximation. $h = \Omega(n\log{n})$.
+\end{proof}
+
+
+
+\newpage
+
+
+\section{Selection.}
+
+\vspace{5mm}
+
+\noindent \textbf{What is selection?}
+
+\vspace{5mm}
+Input : $(S, k)$ - List of numbers and an integer
+
+Output : The $k$-th smallest element of $S$. 
+
+\vspace{5mm}
+\noindent Possible Algorithm 1 : Sort $S$, then $O(n log(n))$ time.
+
+\vspace{5mm}
+\begin{algorithm}
+\caption{RAND-Selection algorithm}
+\begin{algorithmic}[1]
+\Procedure{Rand-Select}{$A, p, q, i$}\Comment{i th smallest of $A[p .. q]$}
+   \If{$p = r$} \Return $A[p]$
+   \State $r \gets Rand-Partition(A, p, q)$
+   \State $k \gets r - p + 1$
+   \If{$i = k$} \Return $A[r]$ \EndIf
+   \If{$i < k$}
+   \State \Return Rand-Select($A, p, r-1, i$)
+   \Else{$~~~~~~$ \Return Rand-Select($A, r+1, q, i-k$)}
+   \EndIf
+   \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{5mm}
+\noindent \textbf{Running Time Analysis}
+
+\vspace{5mm}
+Worst-Case : $T(n) = T(n-1) + \Theta(n) = \Theta(n^2)$
+
+Best-Case : $T(n) = T(n/2) + O(n) = O(n)$
+
+\vspace{5mm}
+\textbf{Average Case}
+
+\vspace{10mm}
+\begin{defn}
+    Good Pivot for Partition : it lies within $\frac{1}{4} |A|$ , $\frac{3}{4} |A|$. Then it reduce the sub-array length at least $3/4$ of the original size. And clearly, we can expect the good pivot choice is occur by $1/2$ probability. It implies that partition again and again until we get good pivot doesn't take many times, then we can ignore. By this way, 
+    
+    \[T(n) \leq T(3n/4) + O(n)\]
+\end{defn}
+\vspace{5mm}
+Or we can use same notation $X_k$ which is used on Randomized Quick-sort average running time analysis. We assume that $i$-th elements always in the larger side of each partition split. By this way, 
+
+$$T(n)=\left\{\begin{array}{cc}
+    T(\max\{0, n-1\}) + \Theta(n) & \text{if\ \ } 0:n-1 split \\
+    T(\max\{1, n-2\}) + \Theta(n) & \text{if\ \ } 1:n-2 split \\
+    \vdots & \\
+    T(\max\{n-1, 0\}) + \Theta(n) & \text{if\ \ } n-1:0 split 
+\end{array}\right.$$
+\\
+It implies that 
+
+\[T(n) = \sum_{k=0}^{n-1}{X_k\left(T(\max\{k, n-k-1\}) + \Theta(n)\right)}\]
+\\
+Similarly with Quick-sort, 
+$$E[T(n)] = E\left[\sum_{k=0}^{n-1}{X_k(T(\max\{k, n-k-1\}) + \Theta(n)})\right]$$
+
+$$\qquad \qquad = \sum_{k=0}^{n-1}{E[X_k]\cdot E[T(\max\{k, n-k-1\})+\Theta(n)]}$$
+
+$$\qquad \qquad = \frac{1}{n}\sum_{k=0}^{n-1}{E[T(\max\{k, n-k-1\})]}+\frac{1}{n}\sum_{k=0}^{n-1}{\Theta(n)}$$
+
+$$ \leq \frac{2}{n} \sum_{k = \lfloor n/2 \rfloor}^{n-1}{E[T(k)]} + \Theta(n) \qquad \qquad \ \ $$
+\\
+Here we assume that $E[T(n)] \leq cn,\ c > 0$. And use this result :
+
+\[\sum_{k = \lfloor n/2 \rfloor}^{n-1}{k} \leq \frac{3}{8}n^2\]
+\\
+Then,
+
+\[E[T(n)] \leq \frac{2c}{n}\left(\frac{3}{8}n^2\right) + \Theta(n) \leq \frac{3}{4} cn + \Theta(n) = cn - \left(\frac{1}{4}cn - \Theta(n)\right) \leq cn\]
+\\
+We can improve more for choice of pivots. 
+
+\newpage
+
+\vspace{5mm}
+\begin{algorithm}
+\caption{Worst-case linear time selection}
+\begin{algorithmic}[1]
+\Procedure{select}{$A[1 .. n], k$}
+   \If{$n \leq 25$} use brute force 
+   \Else
+   \State $m \gets \lceil n/5 \rceil$
+   \For{$i \gets 1$ to $m$}
+   \State $B[i] \gets Select(A[5i - 4 .. 5i], 3)$
+   \EndFor
+   \State $mom \gets Select(B[1 .. m], \lfloor m/2 \rfloor)$ 
+   \EndIf
+   \State $r \gets Partition(A[1 .. n], mom)$
+   \If{$k < r$} \Return $Select(A[1 .. r - 1], k)$ 
+   \Else \If{$k > r$} \Return $Select(A[r+1, .. , n], k - r)$ 
+   \Else
+   \State \Return $mom$ 
+   \EndIf
+   \EndIf 
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{5mm}
+Below figure 2, we can know the works of this algorithm.
+\vspace{5mm}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figure2_CS300_LecNote.jpeg}
+    \caption{Example for Linear Selection}
+\end{figure}
+
+\vspace{5mm}
+\noindent By this way, 
+
+\begin{enumerate}
+    \item [1)] when we partitioning $A$ into 5-groups and partitioning them : Constant
+    \item [2)] when we partitioning each 5-groups' median : $T(n/5)$
+    \item [3)] For the remain parts, determined by $k$ and $mom$, the larger side of split is 
+    
+    $$n - 3 \lfloor \lfloor n/5 \rfloor / 2 \rfloor \leq \frac{7}{10}n - c$$
+    \\
+    This implies that
+
+    $$T(n) \leq T(n/5) + T(7n/10) + O(n) = O(n)$$
+\end{enumerate}
+
+
+
+\newpage
+
+\section{Graphs}
+\vspace{5mm}
+\begin{defn}
+    $A$ be the Adjacency Matrix of $G$, suppose that $V(G) = \{v_1, \dots, v_n\}$.
+
+    $$A_{ij}=\left\{\begin{array}{cc}
+        1 & \text{if\ } v_iv_j\in E(G), \\
+        0 & \text{Otherwise.}
+    \end{array} \right.$$
+    \\
+    This way, the $A$ must allocated in $\Theta(|V(G)|^2)$ memory storage. To save memory, we can also define Adjacency List $A[v]$.
+    
+    $$A[v_i] = \{v_{i_1}, v_{i_2}, \dots , v_{i_k}\}$$
+    \\
+    where $v_i v_{i_j} \in E(G)$. Here, clearly $|A[v]| = d_G(v) = d^+_D(v)$. This way we need $\Theta(|G| + ||G||)$ memory. 
+\end{defn}
+\vspace{5mm}
+\noindent\textbf{Explore from a Vertex} : This implies that Connection of $G$ or Strong-connection of $D$. It is finding all $v \in V(G)$ s.t. exists an path from $v_0$ to $v$.
+\vspace{5mm}
+\begin{cor}
+    If there exists an path from $v_0$ to $u \in V(G)$, we can reachable all vertices in the path and $u$ also by exploring. 
+\end{cor}
+\vspace{5mm}
+We can define how to explore the graph. The one famous way is DFS. 
+
+\vspace{5mm}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figure3_CS300_LecNote.png}
+    \caption{Example Code for DFS}
+\end{figure}
+\vspace{5mm}
+
+By this way, each vertices explored just once, and edges are twice. It implies that running time of DFS is 
+
+$$O(|V(G)| + |E(G)|).$$
+\\
+\indent By useing pre-visit and post-visit step clause, we can adapt DFS to find components, or finding time, etc.
+
+\vspace{5mm}
+\noindent\underline{For Digraph $D$}
+
+\vspace{5mm}
+We'll construct $T_D$ be the tree or forest of $D$, which is result of DFS explore. Then we can naming edges,
+
+\vspace{5mm}
+\begin{enumerate}
+    \item [1)] \textbf{Tree Edges :} Edges of $T_D$
+    \item [2)] \textbf{Forward Edges :} In $T_D$, this edge jumps one vertices to its non-child descendant vertices.
+    \item [3)] \textbf{Back Edges :} This edge jumps from one vertices to its ancestor in $T_D$.
+    \item [4)] \textbf{Cross Edges :} This edge jumps from one vertices to another, neither descendant nor ancestor. 
+\end{enumerate}
+\vspace{5mm}
+
+We can express this relationship by using ``$\ [\ $'' and ``$\ ]\ $'' also. How? For pre-visit, marking ``$\ [\ $'', and post-visit, marking ``$\ ]\ $''.
+
+\vspace{10mm}
+\noindent\underline{Directed Acyclic Graphs} 
+\vspace{5mm}
+\begin{lem}
+    A directed graph has a cycle if and only if its DFS reveals a back edge.
+\end{lem}
+\vspace{5mm}
+\begin{proof}
+    Suppose that $T_D$ be the tree, which is result of $DFS$ on digraph $D$. And here, we can classify every edges, and suppose that there exists $\overrightarrow{uv} \in E(D)$ which is Back Edge. Then it implies that there exists a path $v \rightarrow \dots \rightarrow u$ in $T_D$, all of them is Tree Edges. Append the $\overrightarrow{uv}$ to them, it consist a cycle in $D$.
+\end{proof}
+\vspace{10mm}
+
+
+\noindent\underline{Topological Sort}
+\vspace{5mm}
+\begin{defn}[Topological Sort]
+    If there are not any cycles, (DAG), we can construct \textbf{Partial Order} for the vertices. It means that $v_i > v_j , v_j > v_k$ then $v_i > v_k$. This also construct \textbf{total order}. By this , \textbf{Topological Sort of a DAG} : Linear Ordering of vertices s.t. if $\overrightarrow{uv} \in E(D)$, $u$ appears somewhere before $v$ on any path $P$. 
+\end{defn}
+
+\vspace{5mm}
+
+For any given DAG, we can find order of vertices s.t. if $\overrightarrow{v_i v_j} \in E(D)$, then $v_i < v_j$. These three claim is isomorphism : Acyclicity, Linearizability ( Total Ordering ) , No Back Edges from DFS. Every DAG has at least one source (highest post number) and at least one sink(smallest post number).
+
+\vspace{5mm}
+\begin{defn}
+    Strongly connected in Digraph $D$ : $\forall u, v \in V(D)$, there exists a path from $u$ to $v$ and from $v$ to $u$ also. We can partition $V(D)$, each set is Strongly Connected. This set called Strongly Connected Components. 
+\end{defn}
+
+\vspace{5mm}
+
+This is similar like Block Decomposition in 2-connected graph. So, we can describe these by block-graph, it is called \textbf{Meta-graph} in digraph $D$. This is representation of each SCCs as a vertices , and draw connections between them. By this way, Meta-graph construct DAG, So exists source and sink.
+
+\vspace{5mm}
+\begin{prop}
+    If the explore subroutine is started at $u \in V(D)$, then it will terminated precisely when all vertices reachable from $u$ have been visited.
+\end{prop}
+\vspace{5mm}
+
+\noindent (A) How do we find sink? It is leaf vertices in DFS tree, or we can find $d^+_D(v) = 0$ vertices, i.e. out degree of $v$ is 0. It will be sink.
+
+\vspace{5mm}
+
+\noindent (B) How do we continue after the first sink component is found? Back Tracking!
+
+\vspace{5mm}
+\begin{prop}
+    The vertex that receives the highest post number in a DFS must lie in a source SCC. 
+\end{prop}
+\vspace{5mm}
+
+\noindent \textbf{Why?} Suppose that the vertex $v_M$ doesn't lie in a source SCC. Let the SCC be $C$ It implies that there exists another SCC $C'$, which has connection s.t. destination is $C$. It implies that $\exists u \in V(C') , v \in V(C)$ s.t. $\overrightarrow{uv} \in E(D)$. And since $C$ is strongly connected, there exists path in $C$, from $v$ to $v_M$. It implies that $v_M$ has in-degree, contradiction for $v_M$ has the highest post number in DFS.
+
+\vspace{5mm}
+\begin{prop}
+    If $C$ and $C'$ are strongly connected components, and there is an edge from $v \in V(C)$ to $u \in V(C')$, then the highest post number in $C$ is bigger than the highest post number in $C'$.
+\end{prop}
+\vspace{5mm}
+
+\noindent \underline{Reverse Graph} : $D^R$ is all orientations are reversed from $D$.
+
+\vspace{5mm}
+\noindent We can clearly know that $G$, $G^R$ have the same SCCs.
+
+\vspace{5mm}
+\noindent\textbf{Algorithm For Finding SCC}
+
+\vspace{5mm}
+\begin{enumerate}
+    \item [1.] Run any DFS on $G^R$ : $O(|V(G)| + |E(G)|)$ and save the End Explore Vertices for each explore on $G^R$ on Stack.
+    \item [2.] Run DFS on $G$, processing vertices is pop from Stack we construct on 1. It implies that Decreasing Order of their post numbers : $O(|V(G)| + |E(G)|)$
+\end{enumerate}
+
+\vspace{5mm}
+\noindent So, total Running time is $O(|V(G)| + |E(G)|)$.
+
+\vspace{5mm}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figure4_CS300_LecNote.png}
+    \caption{Explaining Kosaraju}
+\end{figure}
+\vspace{5mm}
+\newpage 
+\vspace{5mm}
+This is outline of working above algorithm. At DFS on Reversed Digraph, we can fix $v_1, v_2, \dots, v_k$ vertices and there own DFS tree. It implies that each component $T^r_1, \dots, T^r_k$of Step 1's result means that all possible paths in $T^r_i$ s.t. \underline{To $v_i$ in Original graph}. i.e. come in to $v_i$ in $D$. Now, according to way that our stack - saving, $v_i$ is last saved while searching $T^r_i$. So, when we DFS on orginal graph, we can find $\forall x \in T^r_i , \exists $ an path $P$ which is from $v_i$ to $x$. It implies that those vertices are 2-connected, i.e. contained in the same Strong connected components in $D$. $\square$ \\
+\vspace{5mm}
+\newpage 
+\section{Shortest Path}
+\vspace{5mm}
+\begin{defn}
+    $Dist(u, v)$. $u, v \in V(G)$, length of the shortest path ( in digraph, from $u$ to $v$ ) is called distance. 
+\end{defn}
+\vspace{5mm} 
+
+How can we find shortest paths from $s \in V(G)$ to all other vertices? \\
+i.e. \underline{Find minimum-depth Spanning Tree, rooted by $s \in V(G)$}. We can use BFS( Breadth - First - Search ) Algorithm. \\
+
+\begin{algorithm}
+\caption{BFS Algorithm}
+\begin{algorithmic}[1]
+\Procedure{BFS}{$G = (V, E), s \in V$}
+   \State \textbf{Input : }{ $G$, directed or undirected; $s \in V$ }
+   \State \textbf{Output : } $\forall u \in V$ s.t. reachable from $s$, $Dist(s, u)$
+   \State 
+   \State For all $u \in V$ : $Dist(s, u) = \infty$ \Comment{Initialize to Max}
+   \State $Dist(s, s) = 0$\Comment{Initialize start 0}
+   \State $Q = [s]$\Comment{$Q$ is Queue Structure, push $s$} 
+   \While{$Q \neq \emptyset$}
+    \State $u \gets Q.POP()$
+    \For{$\forall v \in V$ s.t. $e = uv \in E$}
+    \If{$Dist(u, v) = \infty$}
+    \State $Q.PUSH(v)$
+    \State $Dist(s, v) = Dist(s, u) + 1$
+    \EndIf
+    \EndFor
+   \EndWhile
+   
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\vspace{5mm}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth, height = 70mm]{Figure5R_CS300_LecNote.png}
+    \caption{C++ code of BFS}
+\end{figure}
+\vspace{5mm}
+\newpage 
+\vspace{5mm}
+\begin{thm}
+    BFS get correct distance $Dist(s, u)$ for all $u \in V$ which is reachable from fixed $s$. And the computational complexity is $O(|V| + |E|)$
+\end{thm}
+\vspace{5mm}
+Proof. We'll prove first statement using mathematical induction on actual distance $d$ from $v$ to $u$ in $G$. \\
+Base Case : Suppose that $Dist(s, v) = 0$. It implies that $v = s$ , we set $Dist(s, s) = 0$ at the initialize step of BFS. So base case holds. \\
+Induction Hypothesis : Suppose that $\forall v \in V(G)$ s.t. $Dist(s, v) < d$, BFS holds correct distance from $s$ to $v$. \\
+Induction Step : Now suppose any vertex $u \in V(G)$ s.t. $Dist(s, u) = d < \infty$. It implies that $u$ is reachable from $s$. So there exists length $d$ path $P = s x_1 \dots x_{d-1} u$. Here, for $x_{d-1}$, it holds shortest, length $d-1$ path from $s$ to $x_{d-1}$, this is also shortest path from $s$ clearly. So I.H. holds, then BFS algorithm holds valuable $Dist(s, x_{d-1})$. Then according to Algorithm 5, queue always search $Dist(s, x) < d$ vertices first, so $x_{d-1}$ must contain earlier than $u$, implies that when we iterate on $x_{d-1}$, we can find $u$, since $x_{d-1} u \in E$ and than $Dist(s, u) = Dist(s, x_{d-1}) + 1 = d$ holds.\\
+And for computation complexity, we'll count the number of queue operations and number of looking edges. We POP and PUSH each vertex once, so this number is at most $2|V|$, and we looks each edge twice in undirected graph, once in directed graph. so this number is at most $2|E|$, this implies that $T(G) \leq c_12|V| + c_22|E| = O(|V| + |E|)$ $\square$ \\
+\vspace{5mm}
+
+\begin{defn}
+    We'll define Weight function $W : E(G) \rightarrow N$ i.e. number labeling for each edges. When $G$ has such $w$, we call that $G$ is weighted graph.   
+\end{defn}
+\vspace{5mm}
+Alarm Assignment : Suppose that we starts from $s$. There are weight function for $G$, $W : E(G) \rightarrow N$, each number means that time to move around that edge. We want to $T(s, u)$, which is time for moving from $s$ to $u$ for $\forall u \in V(G)$. In this case, we can use similar way for Algorithm 5. \\
+\vspace{5mm}
+\newpage
+\begin{algorithm}
+\caption{BFS Algorithm - Weighted Graph}
+\begin{algorithmic}[1]
+\Procedure{BFS}{$G, W : E(G) \rightarrow N, s \in V(G)$}
+   \State \textbf{Input : }{ $G$, directed or undirected; $s \in V(G)$, $W$, weighted function.  }
+   \State \textbf{Output : } $\forall u \in V$ s.t. reachable from $s$, $T(s, u)$
+   \State 
+   \State For all $u \in V$ : $T(s, u) = NULL$ \Comment{Initialize to NULL}
+   \State $T(s, s) = 0$\Comment{Initialize start 0}
+   \State $Q = [s]$\Comment{$Q$ is Queue Structure, push $s$} 
+   \While{$Q \neq \emptyset$}
+    \State $u \gets Q.POP()$
+    \For{$\forall v \in V$ s.t. $e = uv \in E$}
+    \If{$T(s, v) = NULL$}
+    \State $Q.PUSH(v)$
+    \State $T(s, v) = T(s, u) + W(e)$
+    \Else 
+    \If{$T(s, v) > T(s, v) + W(e)$}
+    \State $Q.PUSH(v)$
+    \State $T(s, v) \gets T(s, v) + W(e)$
+    \EndIf
+    \EndIf
+    \EndFor
+   \EndWhile
+   
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\vspace{5mm}
+\begin{defn}
+    Priority Queue is data structure s.t. have following operations. \\
+    (1) \textbf{Insert} : Add a new element \\
+    (2) \textbf{Decrease-key} : Up-to-date its saved structure according to key-values decreasing. \\
+    (3) \textbf{Delete-min} : Return the element with the smallest key and remove it from the set. \\
+    (4) \textbf{Make-queue} : Build a priority queue out of the given elements, with the given key values. \\
+\end{defn}
+\vspace{5mm}
+\begin{defn}
+    Binary Heap is data structure to implement priority queue. It is Complete Binary Tree, i.e. All levels( depth - equivalent classes ) are completely filled as possible. ( Left First Filled ). \\
+    A Binary Heap is Min-Heap if the key value of each node $\leq$ key values of its children vertices. 
+\end{defn}
+\vspace{5mm}
+We can implement Heap Data Structure with 1 dimension array. Let's define $A$ by following way. \\
+1) Root of Heap Tree is stored in $A[1]$. \\
+2) Left child of $A[i]$ is $A[2i]$ , Right child of $A[i]$ is $A[2i + 1]$. \\
+Then we can observation following properties : 
+\vspace{5mm}
+\begin{prop}
+    The parent vertex of $A[i]$ is $A[\lfloor \frac{i}{2} \rfloor]$. If $2i + 1 > n$ , $A[i]$ does not have any right child. $A[n]$ vertex stored always at the bottom level. 
+\end{prop}
+\vspace{5mm}
+\newpage
+We'll describe how \textbf{insert} and \textbf{Delete-min} works on the Heap Tree. \\
+\vspace{5mm}
+For insert, we append the new vertex $v$ at $A[n + 1]$. Then it lies on the bottom - most right of Heap Tree. Than we can iterate exchanging with its parent, if key value of $v$ $<$ key value of its parent. ( Min-Heap ) \\
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth, height = 80mm]{Figure6_CS300_LecNote.jpeg}
+    \caption{Insert on Min-Heap}
+\end{figure}
+
+For Delete-min , we remove the root vertex from tree and let $A[1] \gets A[n]$, Capacity reduce one : $n-1$. Then we first pop minimum key value vertex according to Min-Heap property. Then, to maintain Min-Heap Property, compare new root vertex $v$ iteration : exchanging with its smallest key value children s.t. key value is lower than key value of $v$. \\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth, height = 80mm]{Figure7_CS300_LecNote.jpeg}
+    \caption{Delete-min on Min-Heap}
+\end{figure}
+\vspace{5mm}
+\newpage
+
+Now we'll introduce Dijkstra's Algorithm, which find minimum cost spanning tree. \\
+\begin{algorithm}
+\caption{Dijkstra's Algorithm}
+\begin{algorithmic}[1]
+\Procedure{dijkstra}{$G, l : E(G) \rightarrow N, s \in V(G)$}
+    \State \textbf{Input : } $G$, directed or un-directed ; Weight function $l$ ; init vertex $s \in V(G)$ 
+    \State \textbf{Output : } $\forall u \in V(G)$ reachable from $s$ , $Dist(s, u)$ 
+    \State 
+    \State for all $u \in V$ : \{
+    \State      $Dist(s, u) = \infty$ 
+    \State      $prev(u) = NULL$ \} 
+    \State $Dist(s, s) = 0$ \Comment{Initialize}
+    \State 
+    \State $H = makeQueue(V(G))$ \Comment{Priority queue $u \in V(G)$ , key value = $Dist(s, u)$}
+    \While{$H \neq \emptyset$}
+    \State $u \gets deleteMin(H)$ \Comment{POP minimum dist vertex}
+    \For{$\forall e = uv \in E(G)$} \Comment{Searching . . .}
+    \If{$Dist(s, v) > Dist(s, u) + l(e)$} \Comment{Update v?}
+    \State $Dist(s, v) = Dist(s, u) + l(e)$
+    \State $prev(v) = u$
+    \State $decreaseKey(H, v)$ \Comment{Update Min-Heap ! }
+    \EndIf 
+    \EndFor 
+    \EndWhile
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\vspace{5mm}
+This can be expressed greedy - region - expansion. Let's $R$ the region of graph s.t. we know that actual shortest paths. Then we search new vertex which is out-side of $R$ s.t. closet to $s$. Then we can find Path $s x_1 \dots x_k v$ in $G$ which is shortest path from $s$ to $v$. Here, since $Dist$ is positive function, $Dist(s, x_k) < Dist(s, v)$ always. It implies that when we searching for $v$, we must known actual shortest path $x_k$, i.e. $x_1 \dots , x_k \in R$. So it means that $Dist(s, v) = \min_{\forall u \in R} (Dist(s, u) + l(e = uv))$ \\
+\begin{algorithm}
+\caption{Region - wise Dijkstra Algorithm}
+\begin{algorithmic}[1]
+\Procedure{Region-wise Dijkstra}{$G, l : E(G) \rightarrow N, s \in V(G)$}   
+    \State $Dist(s, s) = 0$ \Comment{Initialize $s$}
+    \State $R = \emptyset$ \Comment{Initialize $R$} 
+    \While{$R \neq V$}
+    \State $v \notin R$ s.t. minimum $Dist(s, v)$ 
+    \State Add $v$ to $R$ \Comment{Expansion of Region}
+    \For{$\forall z \notin R , e = vz \in E(G)$} 
+    \If $Dist(s, z) > Dist(s, v) + l(e)$ \Comment{Need Update}
+    \State $Dist(s, z) = Dist(s, v) + l(e)$ \Comment{Up-to-Date}
+    \EndIf
+    \EndFor
+    \EndWhile
+\EndProcedure
+\end{algorithmic}    
+\end{algorithm}
+\newpage
+\begin{proof}
+    We'll use mathematical induction on $d$ which is threshold, s.t. $\forall v_R \in R , Dist(s, v_R) \leq d$ and $\forall v_S \notin R, Dist(s, v_S) > d$. This is valuable since $l$ maps edges to natural numbers. So, base case is $d = 0$ clearly holds, and suppose that $d < k$, our algorithm worked correctly. Then suppose that there exists $k$ s.t. shortest weighted distance from $s$ to $v \notin R$ is $k$. Then when we set the path $s x_1, \dots, x_m, v$ , $Dist(s, x_m) < k$, so I.H. holds. So according to algorithm, we update the distance from $s$ to $v$ using those path in $R$ , and since it is actual smallest distance from $s$ to $v$, not changed anymore, and correctly find and contain into $R$. 
+\end{proof}
+\vspace{5mm}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth, height = 80mm]{Figure8_CS300_LecNote.jpeg}
+    \caption{Analysis of Dijkstra Algorithm}
+\end{figure}
+\vspace{5mm}
+\newpage 
+\section{Proof of Dijkstra Algorithm}
+View of Dijkstra Algorithm : Iteration of Updates : 
+\[\forall uv \in E(G), Dist(s, v) = MIN\{Dist(s, v), Dist(s, u) + l(e)\}\]
+Now we can claim following 2 propositions : 
+\begin{prop}
+    Let $u$ be $v$'s predecessor on a shortest path from $s$ to $v$. Then, if $Dist(s, u)$ = distance to $u$ from $s$, after update($u, v$), $Dist(s, v) = $ distance to $v$. 
+\end{prop}
+\begin{prop}
+    Initializing $Dist(s, s) = 0$ and $Dist(s, v) = \infty$ for all $v \in V(G) - \{s\}$ establishes $Dist(s, v) \geq $ distance to $v$ for all $v \in V(G)$. This invariant is maintained over any sequence of updates. 
+\end{prop}
+
+\begin{proof}
+    for Proposition 8.0.2. Suppose that $\exists v \in V(G)$ s.t. first vertex that $Dist(s, v)$ < Actual distance to $v$. Then initial value was infinity, so it must have predecessor $u$ of $v$, $Dist(s, v) = Dist(s, u) + l(uv)$ . Since $v$ is first vertex s.t. violate our claim, so we can construct following : 
+    \[Dist(s, v) < Actual~distance~to~v \]
+    \[~~~~~~~~~~~~~~~~~~~~\leq distance~to~u + ~distance~from~u~to~v\]
+    \[\leq Dist(s, u) + l(uv)\] 
+    However, this is contradiction since $Dist(s, v) = Dist(s, u) + l(uv)$
+\end{proof}
+\vspace{5mm}
+\begin{proof}
+    for Proposition 8.0.1. If $e = uv \in E(G)$, there exists $u$ s.t. Actual distance to $v$ = Actual distance to $u$ + $l(uv)$ clearly. Suppose that $Dist(s, v) > $ distance to $v$ before update. ( If not, $Dist(s, v) = $ Actual distance to $v$. This is holds by Proposition 8.0.2. ) Then it implies that $Dist(s, v) > Dist(s, u) + l(uv)$, so we do update $Dist(s, v) = Dist(s, u) + l(uv) = $ Actual distance to $u$ + $l(uv)$ , claim holds. 
+\end{proof}
+\vspace{5mm}
+\begin{thm}
+    Dijkstra algorithm terminates with $Dist(s, v) = $ Actual distance to $v$ for $\forall v \in V(G)$. 
+\end{thm}
+\vspace{5mm}
+\begin{proof}
+    We'll use dual of this theorem : \\
+    \textbf{Dual : } In Dijkstra algorithm - Region version, when we add $v$ to $R$, $Dist(s, v) = $Actual distance to $v$. \\
+    Suppose that first vertex $\exists v \in V(G)$ s.t. $Dist(s, v) > $ Actual distance to $v$, when we add $v$ into $R$. It implies that there exists path $P = s x_1, \dots, x_m , v$ s.t. not whole contained in $R$. (If not, assumption fail) Then along the path, there exists $y \in V(G) \backslash R$ and its predecessor $x \in R$. Since $v$ is the first vertex s.t. violate our claim, so $Dist(s, x) = $ Actual distance to $x$. It implies that when we update $x$, we looked $e = xy \in E(G)$, So it implies that $Dist(s, y) \geq Dist(s, v)$ because $y \notin R$, but we add $v$ earlier than $y$, according to algorithm, for this choice, $Dist(s, y) \geq Dist(s, v)$. But here, the actual shortest path for $v$ was contain $y$. This implies that $Dist(s, y)$ = Actual distance to $y$ $<$ Actual distance to $u$ $<$ $Dist(s, u)$. This is contradiction.
+\end{proof}
+\vspace{5mm}
+As we see and prove, Dijkstra's Algorithm holds when only weight function maps to $R^+$. Then how about $W$ maps include negative numbers? In these case, we must use Bellman-Ford Algorithm. The longest path has length at most $|V(G)| - 1$. Suppose that $\forall t \in V(G)$, $Dist(s, t)$. Here, Propositions also holds, and length at most $|V(G)| - 1$. So we'll update all edges $|V(G)| - 1$ times. \\
+\begin{algorithm}
+\caption{Bellman - Ford Algorithm ( no neg cycle ) }
+\begin{algorithmic}[1]
+\Procedure{BF}{$G, l : E(G) \rightarrow R, s \in V(G)$}   
+    \State \textbf{Input : $G$ is digraph s.t. doesn't contain negative cycles} ; $l : E(G) \rightarrow R$ ; $s$
+    \State \textbf{Output : $Dist(s, u) , \forall u \in V(G)$}
+    \State 
+    \For{all $u \in V$}
+    \State $Dist(s, u) = \infty$
+    \State $prev(u) = NULL$
+    \EndFor 
+    \State $Dist(s, s) = 0$
+    \State repeat $|V(G)| - 1$ times : 
+    \For $\forall e = xy \in E(G)$
+    \State $update(x, y) : Dist(s, y) = MIN\{Dist(s, y), Dist(s, x) + l(e)\}$
+    \EndFor
+\EndProcedure
+\end{algorithmic}    
+\end{algorithm}
+\vspace{5mm}
+However, what if there exists negative cycles? If exists, the shortest path may be the eternal loops in the cycle. So, to prevent and check that, we'll iterate one more time, i.e. $|V(G)|$ iterations. Compare to $|V(G)| - 1$ iteration's result, if it reduced, it implies that there exists negative cycle. This is because since the maximum path length is $|V(G)| - 1$. And if not exists negative cycle, then the distance never contain those positive cycles in there path. But this algorithm need $O(|V(G)| \times |E(G)|)$ complexity. It is sufficiently large, so we can consider only DAG cases. i.e. Topological Sorted case. \\
+\begin{algorithm}
+\caption{Bellman - Ford Algorithm ( DAG ) }
+\begin{algorithmic}[1]
+\Procedure{BF:DAG}{$G, l : E(G) \rightarrow R, s \in V(G)$}   
+    \State \textbf{Input : $G$ is DAG; $l : E(G) \rightarrow R$ ; $s$ }
+    \State \textbf{Output : $Dist(s, u) , \forall u \in V(G)$}
+    \State 
+    \For{all $u \in V$}
+    \State $Dist(s, u) = \infty$
+    \State $prev(u) = NULL$
+    \EndFor 
+    \State $Dist(s, s) = 0$
+    \State $\sigma = Topological\_Sort(G)$
+    \For{$u \in V$, in ordering $\sigma$}
+    \For{$\forall v \in V(G)$ s.t. $e = \overrightarrow{uv} \in E(G)$}
+    \State $update(u, v)$
+    \EndFor
+    \EndFor
+\EndProcedure
+\end{algorithmic}    
+\end{algorithm}
+\vspace{5mm}
+\newpage
+\section{Quiz and Handwrite Assignment Solutions of Midterm}
+\textbf{Quiz Problems}\\
+\begin{prob}
+    For some constant $C$, the recurrence 
+    \[T(n) = 4T(\frac{n}{2}) + 2n^2,~~~ T(1) = C\]
+    Solve this. 
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    We'll use Master Theorem here, since the form is $T(n) = aT(n/b) + f(n)$ where $a = 4, b = 2, f(n) = 2n^2$. Here, for $k = 0$, 
+    \[f(n) = 2n^2 \in \Theta(n^{\log_2{4}}\log^k{n}) = \Theta(n^{2})\]
+    It holds condition of 2nd case of Master Theorem, so we can conclude 
+    \[T(n) = \Theta(n^{2}\log{n})\]
+\end{proof}
+\vspace{5mm}
+\begin{prob}
+    For some constant $C$, the recurrence 
+    \[T(n) = T(n/3) + T(2n/3) + \Theta(n)\]
+    Solve this. 
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    We can use substitution method here. Suppose that $T(n) \leq C_1 n \log{n}$. Then, \[T(n) \leq C_1 \left( \frac{n}{3}\log{\frac{n}{3}} + \frac{2n}{3}\log{\frac{2n}{3}} \right) + \Theta(n)\]
+    \[= \frac{C_1}{3}(n\log{n} - n\log{3} + 2n\log{n} - 2n\log{3}) + \Theta(n)\]
+    \[= C_1 n\log{n} - (C_1\log{3})n + \Theta(n)\]
+    \[\leq C_1 n\log{n} - (C_1\log{3} - C_2) n\]
+    \[\leq C_1 n \log{n}\]
+    Where, $C_1\log{3} \geq C_2$. This implies that $T(n) = O(n\log{n})$
+    And Vice Versa, $T(n) = \Omega(n\log{n})$, it implies that $T(n) = \Theta(n\log{n})$
+\end{proof}
+\vspace{5mm}
+\begin{prob}
+    Find recurrence formula that represents 
+    \[XY = 2^nAC + 2^{n/2}BC + 2^{n/2}AD + BD\]
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    We generate 4 sub-problems whose size is half of original and 3 times shift, so 
+    \[T(n) = 4T(n/2) + \Theta(n)\]
+\end{proof}
+\vspace{5mm}
+\newpage
+\begin{prob}
+    Find recurrence formula that represents
+    \[XY = (2^n-2^{n/2})AC + 2^{n/2}(A+B)(C+D) + (1-2^{n/2})BD\]
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    In this case, first, we divide into 4 half-word $A, B, C, D$. Second, we do $(A+B) , (C+D)$. Third, generate 3 sub-problems, $AC , (A+B)(C+D), BD$, each has size half of original. Last, we merge them. All of those case, we need 
+    \[T(n) = 3T(n/2) + \Theta(n)\]
+    Here, this is form holds by Master Theorem. Let $a = 3, b = 2, f(n) = cn$. In this case, $\exists \epsilon > 0$ s.t. $f(n) = cn = O(n^{\log_2{3} - \epsilon})$. It implies that $T(n) = O(n^{\log_2{3}})$. 
+\end{proof}
+\vspace{5mm}
+\begin{prob}
+    Suppose you are sorting an array of integers using an quick sort introduced in the lecture. If you choose a pivot as an element in the middle in terms of index of subarrays, what is the worst case running time of the sorting algorithm? 
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    This is tricky, if all choice of our pivot is worst case, i.e. minimum element of the subarray, it takes $O(n^2)$ running time for worst case. 
+\end{proof}
+\vspace{5mm}
+\begin{prob}
+    Get worst / expected case running time of finding median using Rand-Select. 
+\end{prob}
+\vspace{5mm}
+\begin{proof}
+    The worst case is simple, which pivot cause worst partition always. It implies $O(n^2)$ running time , w.r.t. lecture. \\
+    For expected case, we assume that good partition for each iteration. It cause reduce at least $1/4$ of original problem, it implies that $T(n) \leq T(3/4 n) + O(n)$, then Master Theorem implies that $T(n) = O(n)$ running time. 
+\end{proof}
+
+\newpage
+
+\subsection{Assignment Problems} 
+\begin{prob}
+    Solve $T(n) = 2T(n-1) + 1$ by unrolling. 
+\end{prob}
+
+\begin{proof}
+    \[T(n) = 2T(n-1) + 1 = 2(2T(n-2) + 1) + 1 = \dots \]
+    \[ = 2^{n-1}T(1) + 2^{n-2} + 2^{n-3} + \dots + 1\]
+    \[ = \sum\limits_{i = 0}^{n-1}2^i = 2^{n} - 1 \leq 2^n\]
+    It implies that $T(n) = O(2^n)$
+\end{proof}
+
+\begin{prob}
+    Prove the following using substitution method. 
+    \[T(n) = 7T(n/7 + 2024) + n = O(n\log{n})\]
+\end{prob}
+\begin{proof}
+    Suppose that $T(k) \leq c_1 (k-c_2)\log{(k-c_2)}$ for all $k < n$. Now we want to show that $T(n) \leq c_1 (n-c_2) \log{(n-c_2)}$. 
+    \[T(n) = 7T(n/7 + 2024) + n \leq 7c_1(n/7+2024-c_2)\log{(n/7+2024-c_2)} +n\]
+    For this, $n/7 + 2024 < n $ so for $n$, $n > \frac{7}{6}2024$. For here, 
+    \[c_1(n + 7 \times 2024 - 7c_2)(\log{(n + 7 \times 2024 - 7c_2)} - \log{7}) + n\]
+    If $7\times 2024 - 7c_2 < -c_2, c_2 \geq 14168$
+    \[\leq c_1 (n-c_2)\log{(n-c_2)} - c_1(n-c_2)\log{7} + n\]
+    For $c_1 \geq 1/\log{7}$, satisfy this. 
+\end{proof}
+\newpage
+\section{Greedy Algorithms}
+\begin{defn}
+    Greedy Algorithm is an algorithm such that choose best possible at that time of iteration. i.e. Make locally optimal choice in hope of getting a globally optimal solution. 
+\end{defn}
+
+\begin{defn}
+    Minimum Spanning Tree is an spanning tree of weighted graph $G$ such that the sum of weight is minimum. 
+\end{defn}
+
+\begin{defn}
+    Kruskal's Algorithm is greedy algorithm for finding MST. Start from no-edge graph of $G$, and collect minimum weighted edges that does not construct cycles at each iteration. 
+\end{defn}
+
+\begin{prop}
+    Suppose that $X$ is a proper subgraph of some MST of connected graph $G$. Since $G$ is connected and $X$ is proper sub-spanning tree of $G$, there exists an edge cut $[S, \overbar{S}]$ such that $[S, \overbar{S}] \cap X = \emptyset$. Then, choose $e \in [S, \overbar{S}]$ such that $e$ is one of the minimum weighted edge of $[S, \overbar{S}]$. Then, $X \cup \{e\}$ is proper subgraph of some MST. 
+\end{prop}
+
+\begin{proof}
+    Let $T$ be an MST of $G$ such that contain $X$. If $e \in E(T)$, $X \cup \{e\}$ is clearly proper subgraph of $T$. However, suppose that $e \notin E(T)$. Since $T$ is spanning tree of $G$, so for edge-cut $[S, \overbar{S}]$, there exists one edge $e' \in [S, \overbar{S}]$ such that $e' \in E(T)$. Here, since $T$ is spanning tree, $T \cup \{e\}$ construct cycle. Now suppose the new spanning tree $T' = T - \{e'\} + \{e\}$. Here, we assume that $S \cup T$, $\overbar{S} \cup T$ is connected, it implies that $T'$ also spanning tree. Here, 
+    \[\sum_{e' \in T'} W(e') = \sum_{e \in T} W(e) - W(e') + W(e) \leq W(MST)\]
+    This implies that $T'$ is also MST. So on, by $X \cup \{e\}$ we can expand the MST greedy. 
+\end{proof}
+We can also know that Kruskal's algorithm is correct by mathematical induction. Suppose that in particular step, we have proper subgraph $X$ of $G$, which is constructed by Kruskal's algorithm. Now we'll give next iteration, for edge-cut $[V(X), V(G) - V(X)]$. Clearly, $E(X) \cap [V(X), V(G) - V(X)] = \emptyset$, it implies that $e \in [V(X), V(G) - V(X)]$ which $W(e)$ is minimum in edge-cut, we know that $X \cup \{e\}$ construct MST with prop 10.0.4. However, it is Kruskal's iteration, so correct. \\
+We'll give pseudo-code of Kruskal's algorithm with new data structure disjoint-set. \\
+\begin{algorithm}
+\caption{Kruskal Algorithm for Greedy MST}
+\begin{algorithmic}[1]
+\Procedure{Kruskal}{$G, w$ ; $G$ is graph, $w$ is weights.}   
+    \State Input : Connected, Undirected graph $G$ and weights. 
+    \State Output : MST
+    \For{all $u \in V(G)$}
+    \State MakeSet(u)
+    \EndFor
+    \State MST = \{\}
+    \For{$\forall e = uv \in E(G)$, increasing order of weight}
+    \If{find(u) $\neq$ find(v)}
+    \State add edge $e = uv$ to $MST$ 
+    \State Union(u, v)
+    \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}    
+\end{algorithm}
+\newpage
+It uses $|V|$ times MakeSet, $2|E|$ times find, $|V| - 1$ times Union. To analysis this, we'll define the Disjoint-set Data Structures. \\
+\vspace{5mm}
+\begin{defn}
+    Disjoint-set data structure stores a set, with using directed tree. Vertices means each set elements with no particular order between them. And each vertex has pointer function $\pi : V \rightarrow V$ such that points its parent vertex. And this is rooted tree, we define $\pi(r) = r$ for root $r$. Root of the set(tree) can represents the set name or informations. $rank(v)$ means that length of path from $r$ to $v$.  
+\end{defn}
+\vspace{5mm}
+\begin{algorithm}
+\caption{MakeSet, Find, Union}
+\begin{algorithmic}
+\Procedure{MakeSet}{$x ; x \in V(G)$}
+\State $\pi(x) = x$\Comment{Take Constant Time}
+\State $rank(x) = 0$
+\EndProcedure
+\State
+\Procedure{Find}{$x \in V(G)$}
+\While{$\pi(x) \neq x$}\Comment{$O(Height)$}
+\State $x = \pi(x)$
+\EndWhile
+\Return $x$
+\EndProcedure
+\State
+\Procedure{Union}{$x, y \in V(G)$}\Comment{Union By Rank}
+\State $r_x = Find(x)$ \Comment{Take Find Time}
+\State $r_y = Find(y)$
+\If{$rank(r_x) < rank(r_y)$} \Comment{Take Constant Time}
+\State $\pi(r_x) = r_y$
+\Else 
+\State $\pi(r_y) = r_x$
+\If $rank(r_x) = rank(r_y)$
+\State $rank(r_x) = rank(r_x) + 1$
+\EndIf
+\EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+We have some properties here. 
+\vspace{5mm}
+\begin{prop}.
+    \newline
+    1) $\forall x \in V(G)$, $rank(x) < rank(\pi(x))$ \\
+    2) Let's $r$ be any root. If $rank(r) = k$, $V(T_r) \geq 2^k$ \\
+    3) If $|V(G)| = n$, there can be at most $n / 2^k$ vertices of rank $k$. \\
+    4) The maximum rank is $\log n$. It implies that $Height \leq \log n$. 
+\end{prop}
+Since $|V| - 1 \leq |E| < |V|^2$, we get $\log |E| = \Theta(\log |V|)$. It implies that $O(|E| \log |E|) = O(|E| \log |V|)$ for sorting edges. However, each $Find$ use $O(\log |V|)$, and Kruskal uses $Find$ for $2 |E| + |V|$ times, it implies that find and union uses $O(|E| \log |V|)$ times. 
+\newpage
+\begin{algorithm}
+\caption{Prim Algorithm : Greedy for view of vertices}
+\begin{algorithmic}[1]
+\Procedure{Prim}{$G, w$ ; Graph $G$, weights $w$}
+\State Input : Connected undirected graph $G$ and weights $w$
+\State Output : MST with Prev array 
+\State
+\For{$\forall v \in V(G)$}
+\State $dist(v) = \infty$
+\State $Prev(v) = NULL$
+\EndFor
+\State Choose any vertex $v \in V(G)$, $dist(v) = 0$
+\State
+\State $H = makeQueue(V)$ \Comment{Priority Queue wit Heap, using dist-values as keys} 
+\While{$H$ is not empty}
+\State $v = DeleteMin(H)$
+\For{$\forall e = vz \in E(G)$}
+\If{$dist(z) > w(v, z)$}
+\State $dist(z) = dist(v, z)$
+\State $Prev(z) = v$
+\State $DecreaseKey(H, z)$
+\EndIf
+\EndFor
+\EndWhile
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+Here, I'll introduce the time complexity of this algorithm. 
+We'll choose vertices again and again from one fixed vertex $v$, the closest 
+vertex from chosen vertices set. So, during iteration, we'll choose vertices in some ordering of all vertices.
+\[\sum_{u \in V} \log |V| + d_G(u) \log |V| = \left(|V| + 2|E|\right) \log |V| = \mathcal{O}\left( (|V| + |E|) \log |V|\right)\]
+\newpage
+\section{Huffman Encoding}
+\begin{defn}
+    Encoding is bi-jective mapping, from some objects to other objects uniquely. For example, we can map 
+    \[\{A, B, C, D\} \longrightarrow \{00, 01, 10, 11\} \]
+    This maps encode alphabet symbols to 2-bit binary string. Each length of encoded strings can be differ, it that we say variable-length code. 
+\end{defn}
+\vspace{5mm}
+Suppose that we have alphabet $\Sigma = \{0, 01, 11, 001\}$ and let's decode it again. It is ambiguous (Not Fixed Parsing) , decoding string $001$ since there exists 2 parsing, $0, 01$ and $001$. So we define $Prefix-free$ encoding, by
+\[\forall w \in Encode, Proper\_Prefix(w) \notin Encode \]
+Suppose the Parse tree of CS322 class, the parse tree can represent as tree-shaped which its leaves are alphabets. When we say some code is optimal, the tree shape is full-binary tree. 
+\vspace{5mm}
+\begin{defn}
+    Cost of parse tree ; Suppose that we parsing some string with given encoding $M : \{A, B, C, D\} \longrightarrow \{0, 1\}^*$. Then, when we encoding some given string such that contain $f_i = repeat~times~of~i~th~symbol$ times frequency of each symbols. However, for each alphabet is leaves of parsing tree, so many frequency = low depth is computational good. Then, 
+    \[Cost = \sum_{i=1}^{n} f_i \times depth(\Sigma_i)\]
+    Minimize this is good for parsing. Here, we can also define frequency of internal nodes by sum of the frequencies of its leaves, iteratively. So, total number of bits = cost = frequencies of all leaves and internal nodes except root. 
+\end{defn}
+Here, we can find the optimal tree with greedy algorithm. By above definition, we can know that for the bottom of the optimal tree, one of the pair of children from same parent (It holds, since optimal tree is full tree) contains 2 lowest frequencies alphabets. Then, for the frequencies $f_1 \leq f_2 \leq \dots f_n$, we can choose $f_1, f_2$ and make pair, then iterative this for \((f_1 + f_2), f_3, \dots, f_n\) again. 
+This is because, if it doesn't shape of full binary tree, we can remove such leaf or internal nodes, than it reduces the cost of parsing. 
+
+\begin{algorithm}
+\caption{Huffman's Algorithm for optimal encoding}
+\begin{algorithmic}
+\Procedure{Huffman}{$f$ ; Array of frequencies}
+\State Output : Optimal encoding tree with $|f|$ outputs. 
+\State
+\State $H \gets $ Empty Priority Queue of integers, ordering defined by $f_i$
+\For{$i = 1$ to $n$} 
+\State $insert(H, i)$\Comment{if $f_i \leq f_j$, $Pr(i) < pr(j)$}
+\EndFor
+\For{$k = n + 1$ to $2n - 1$}
+\State $i \gets deleteMin(H), j \gets deleteMin(H)$
+\State Create node with numbered $k$ with two children $i, j$
+\State $f[k] \gets f[i] + f[j]$
+\State $insert(H, k)$
+\EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\newpage
+\section{Scheduling Problem}
+Here, if you take MAS477, you can suppose greedy algorithm for edge-chromatic number $\chi'(G(O, I)) = \chi(L(G(O, I)))$ in interval graph defined by Gilmore, Hoffman et al., [1964]. Here, $L(G)$ is line graph of $G$. \\
+\begin{defn}
+    Suppose that 
+    \[S[1, \dots, n] , F[1, \dots, n], C_i = [S[i], F[i]]\]
+    $C_i$ means the class timeslot. We want to find maximal independet sets of classes which does not conflict the interval between two distinct classes. It implies that if $i, j$ classes are independent means 
+    \[S[i] > F[j], Vice~Versa\]
+    This is called scheduling problem. 
+\end{defn}
+\vspace{5mm}
+Suppose the greedy algorithm here, first sorts the classes by finish times. And then, choose first class. Now, delete all classes such that start time is faster than our choice. 
+\begin{algorithm}
+\caption{Greedy Scheduling}
+\begin{algorithmic}[1]
+\Procedure{GreedySchedule}{$S[1, \dots, n], F[1, \dots, n]$}
+\State sort $F$ and permutation $S$ to match. \Comment{$F[\pi(1), \dots, \pi(n)], F[\pi(1)] \leq \dots \leq F[\pi(n)]$}
+\State $count \gets 1$
+\State $X[count] \gets \pi(1)$\Comment{1st class}
+\For{$\pi(i) \gets 2$ to $n$}
+\If{$S[\pi(i)] > F[X[count]]$}
+\State $count \gets count + 1$
+\State $X[count] \gets \pi(i)$
+\EndIf
+\EndFor
+\Return $X[1, \dots, count]$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\vspace{5mm}
+\begin{thm}
+    At least one of the maximal schedules is the one that the greedy algorithm produces. 
+\end{thm}
+\vspace{5mm}
+\begin{lem}
+    At least one maximal conflict-free schedule includes the class that finishes first. 
+\end{lem}
+
+\begin{proof}
+    Suppose that $f$ is the first finishes classes globally. However, assume that any maximal scheduling $X$. If $X$ contains $f$, claim holds. If not, there are 2 cases for the first finishes class of $X$, let it be $g$. \\
+    \textbf{Case 1} : $f \cap g \neq \emptyset$. \\
+    It this case, we know that $F[f] \leq F[g]$, so $X - g + f$ does not conflict with any others. However this is also maximal scheduling, lemma holds. \\
+    \textbf{Case 2} : $f \cap g = \emptyset$ \\
+    In this case, clearly $X + f$ is maximal, contradiction. Impossible. \\
+\end{proof}
+\vspace{5mm}
+Now, with this Lemma, we can prove above theorem just using mathematical induction. \\
+\newpage
+\section{Dynamic Programming}
+We can suppose shortest path in DAG problem again. When we try to get shortest path from $S$ to $E$, if we find all predecessors of $E$, we can find 
+\[dist(S, D) = \min\{dist(S, D_1) + e(D_1, D) , \dots \}\]
+This is basic of dynamic programming. \\
+\begin{algorithm}
+\caption{Dynamic Programming for DAG shortest Path}
+\begin{algorithmic}
+    \State initialize all dist() values to $\infty$
+    \State $dist(s) = 0$
+    \For{each $v \in V\backslash \{s\}$, in linearized order} 
+    \State $dist(v) = \min_{(u, v) \in E}\{dist(u) + l(u, v)\}$
+    \EndFor
+\end{algorithmic}
+\end{algorithm}
+By this way, we identifying a collection of subproblems and tackling them one by one. Then, smaller problem is solved first. It's seemed like strong induction. Also, as we proved Szemeredi theorem in MAS477, we can find Longest increasing subsequences by this way. \\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth, height = 80mm]{Figure09_CS300.jpeg}
+    \caption{Construct DAG from sequence}
+\end{figure}
+\begin{algorithm}
+\begin{algorithmic}
+    \For{$j = 1, 2, \dots, n$}
+    \State $L(j) = 1 + \max\{L(i) : (i, j) \in E\}$\Comment{$L(j)$ : Maximum Length s.t. ending at j}
+    \EndFor
+    \Return $max_j L(j)$
+\end{algorithmic}
+\end{algorithm}
+What's the computation times? $L(j)$ needs $O(d^-(j))$, so 
+\[Total \implies O(|E|) = O(N^2)\]
+When we need to find those subsequence also : Record $prev(j) = i$, $i$ is selected vertex when we compute $L(j)$. We can reduce the space complexity many much than recursive programming. \\
+And now, we can also compute Edit Distance Assignment. Suppose that $-$ means gap in the string, and cost is number of cloumns in which the letters differ. 
+\[Edit~distance(S_1, S_2) = cost~of~their~best~possible~alignment\]
+It also means that minimum times of insertions, deletions, substitutions of characters to $S_1 \implies S_2$. Then here, subproblem is clear. \\
+\[Input : S_1[1, \dots, m], S_2[1, \dots, n]\]
+Consider each prefix, 
+\[S_1[1, \dots, i], S_2[1, \dots, j] \implies subproblem ~~E(i, j)\]
+Goal is compute $E(m, n)$, from $E(0, 0)$ like mathematical induction. There are 3 cases for aligning rightmost column. Here, $E(i, j)$ is computed by following : 
+\[E(i, j) = min \{1 + E(i-1, j), 1 + E(i, j - 1) , diff(i, j) + E(i-1, j-1) \} \]
+\vspace{5mm}
+
+Here, $diff(i, j) = 1$ if and only if $x[i] \neq y[j]$. 
+This is valid, because $1 + E(i-1, j)$ implies that for best aligning, we choose $x[1]x[2]\dots x[i-1]$ and $y[1]y[2] \dots y[j]$ 
+for best possible aligning from $E(i-1, j)$. \\
+We can make some sense for choice of subproblems, \\
+1) $x_1, x_2, \dots, x_n$ and a subproblem is $x_1 \dots x_i$. \\
+2) $x_1, \dots, x_n$ and $y_1, \dots, y_m$. Subproblem forms $x_1 \dots x_i, y_1 \dots y_j$. In 2D-Array. \\
+3) If input is rooted tree, subproblem also be rooted tree. \\
+\newpage
+\section{Dynamic Programming 2}
+All the way of dynamic programming is simple; Define subproblem, find recurrence relation with problems and subproblems, and give computation order. \\
+\textbf{Chain Matrix Multiplication} \\
+\vspace{5mm}
+Suppose that we compute some martices, $A \in Mat_{50 \times 20}, B \in Mat_{20 \times 1}, C \in Mat_{1 \times 10}, D \in Mat_{10 \times 100}$. There are some way (order) to computation the whole multiplications
+\[A \times B \times C \times D = (A(B(CD))) = (A((BC)D)), \dots \]
+However, when we compute multiplication of 2 martices 
+\[A \in R^{p \times q}, B \in R^{q \times r} \imp C = A\times B \in R^{p \times r}\]
+However, clearly this computation we need $pqr$ times multiplications and adds. And in this case, the total cost of computation of $A \times B \times C \times D$ is different for the order of multiplication. For example, 
+\[A \times ((B \times C) \times D) \imp 20 \times 1 \times 10 + 20 \times 10 \times 100 + 50 \times 20 \times 100 = 120,200\]
+\[(A \times (B \times C) \times D \imp 20 \times 1 \times 10 + 50 \times 20 \times 10 + 50 \times 10 \times 100 = 60,200\]
+This examples implies that the order of multiplications is important when we compute chain matrix multiplications. However, at first example, we does greedily multiplication, but it does not works (Not Solution !) Here, we'll generate the problem and give Dynamic Programming Algorithm for that. \\
+\begin{prob}
+    How can we determine the optimal order, for computing 
+    \[A_1 \in R^{m_0 \times m_1}, A_2 \in R^{m_1 \times m_2}, \dots, A_n \in R^{m_{n-1} \times m_n} \imp A_1 \times A_2 \times \dots \times A_n\]
+    above cost become minimum. 
+\end{prob}
+Let's call this optimal order be parenthesizations. 
+\[P(n) = \#~of~alternative~parenthesizations~of~a~sequence~of~n~martices\]
+Here, we can find 
+$P(n) = 
+\begin{cases}
+    1 & if~~ n = 1 \\
+    \sum_{k=1}^{n-1} P(k)P(n - k) & if~~ n \geq 2
+\end{cases}
+$
+\\
+
+This recurrence relation is valid, since fully parenthesized matrix product is divided into 2 parenthesized matrix subproducts. So $k$ implies the split point of 2 sub-products of original problem. Then following proposition holds.
+\begin{prop}
+    $P(n) = \Omega(2^n)$ holds.
+\end{prop}
+\begin{proof}
+    We'll claim that $P(n) \geq C 2^n$. However, according to given recurrence relation, 
+    \[P(n) = \sum_{k=1}^{n-1}P(k)P(n-k) = \sum_{k=1}^{n-1} C 2^k \times C 2^{n-k} = C^2 (n-1) 2^n \geq C 2^n\]
+\end{proof}
+\vspace{5mm}
+We can also represent this like binary tree problem. Suppose the root is final result, and it repeatly divided into 2 sub-products of parent, and the leaves will be alphabets $A, B, \dots, $. There are $O(2^n)$ cases here. Now let's compute optimal multiplication of this problem. When the result is optimal, then each of subtrees also optimal. Then what is the each subtree? It will be form of 
+\[C(i, j) = A_i \times A_{i+1} \times \dots \times A_{j}, 1 \leq i \leq j \leq n\]
+Here, the size of each $C(i, j)$ is $j - i$, and the base case is when $i = j$, it implies that $C(i, j) = 0$ since we don't need to compute anythings for one matrix. We'll predict (Actually, do all possible cases) the proper splits of optimal product of each problems. Suppose that $A_i \times \dots \times A_j$ has split between $A_k, A_{k+1}, i \leq k \leq j$. Then the optimal subtree of this problem must be divided into $A_i \times \dots \times A_k$ and $A_{k+1} \times \dots \times A_j$. Here, the cost of this computation is
+\[C(i, k) + C(k+1, j) + m_{i-1} \times m_k \times m_j\]
+where last term is cost of compute two subproblems. Then for this prediction, we need to compute for each $C(i, j)$ , finding 
+\[C(i, j) = \min_{i \leq k < j} \{C(i, k) + C(k+1, j) + m_{i-1} \times m_k \times m_j\}\]
+Here we use abstract concepts of sub-trees, however we just use 2d-array for solving problems. See following simple algorithm for this ; 
+\begin{algorithm}
+\caption{Martix Multiplication Optimization}
+\begin{algorithmic}[1]
+\For{$i \gets 1$ to $n$} $C(i, i) = 0$
+\EndFor
+\For{$s \gets 1$ to $n-1$}
+\For{$i \gets 1$ to $n-s$}
+\State $j = i + s$
+\State $C(i, j) = \min_{i \leq k < j} \{C(i, k) + C(k+1, j) + m_{i-1} \times m_k \times m_j\}$
+\EndFor
+\EndFor
+\State \Return $C(1, n)$
+\end{algorithmic}
+\end{algorithm}
+For this algorithm, it clearly use $O(n^3) $ time complexity for this, and $n \times n$ 2d array here. After get this, How can we reconstruct the optimal parenthesization? For this, I think we just remember what $K$ we used for $C(i, j)$ compute minimum. \\
+\newpage
+\section{Optimal Binary Search Trees}
+Suppose that we knwo the frequency with which keywords occur in programs of a certain language. We want to organize them in a binary search tree, 
+\[left-subtree < root < right-subtree\]
+With costs, there are some optimal solution for this binary search tree. We want to find this ; optimal binary search tree, when we have costs of each keys. \\
+\begin{prob}
+    Problem definition. Input is $n$ keys (words, sorted order) and frequencies (costs) of these keys, $p_i$. And here, the output is optimal binary search tree, which consider costs minimum ( = the expected number of comparisons in looking up a key). \\
+    \textbf{Obs 1} Not always smallest height. \\
+    \textbf{Obs 2} Not always root is most frequency vertex. 
+\end{prob}
+\vspace{5mm}
+Here suppose any subtree of BST. It's leaves will be $k_i, \dots, k_j$ for $1 \leq i \leq j \leq n$ since proper sub-BST is also BST. If original BST is optimal, then clearly those sub BST is also optimal. This is clear. By this proposition, we can divide original problem into 2 sub problems. Suppose that original BST contains $K_i, \dots, K_j$. Here, since it is binary tree, one of them must be root $K_r$ and remain 2 parts $K_i, \dots, K_{r-1}$, $K_{r+1}, \dots, K_j$ construct each left subtree and right subtree. This way if we guarantee proper smaller sub-BST optimization, we can also combine them , by compute optimization for combining. Now we'll give recursive solution. \\
+$e[i,j] = $ expected search cost of optimal BST for $k_i, \dots, k_j$ \\
+Here, if $j = i - 1$, the tree is empty, so $e[i,j] = 0$ here. However, as we referred, we can select root $K_r$ and divide into 2 subtrees. However, when we combining them, all costs of such subtree must be increase, since depth must be increasing 1. Let's expected search cost increses be
+\[w(i, j) = \sum_{l=i}^{j} p_l\]
+We can construct recurrence relations as follow ; 
+\begin{align}
+    & e[i, j] = p_r + (e[i, r-1] + w(i, r-1)) + (e[r+1, j] + w(r+1, j)) \\
+    & w(i, j) = w(i, r-1) + p_r + w(r+1, j) \\
+    & e[i, j] = e[i, r-1] + e[r+1, j] + w(i, j) \\
+    &\imp e[i, j] = \begin{cases}
+        0 & j = i - 1 \\
+        \min_{i \leq r \leq j} \{e[i, r-1] + e[r+1, j] + w(i, j) \} & i \leq j
+    \end{cases}
+\end{align}
+For computing an optimal solution, we need 3 tables. Let's see the following algorithm for complete this problem. \\
+\begin{algorithm}
+\caption{Optimal BST Algorithm}
+\begin{algorithmic}[1]
+\Procedure{OPTIMAL-BST}{$p, n$}
+\For{$i \gets 1$ to $n+1$} $e[i, i-1] = w[i, i-1] = 0$
+\EndFor
+\For{$l \gets$ 1 to $n$}
+\For{$i \gets 1$ to $n - l + 1$}
+\State $e[i, j] = \infty$
+\State $w[i, j] = w[i, j-1] + p_j$
+\For{$r \gets i $ to $j$}
+\State $t \gets e[i, r-1] + e[r+1, j] + w[i, j]$
+\If{$t < e[i, j]$}
+\State $e[i, j] \gets t$
+\State $root[i, j] \gets r$
+\EndIf
+\EndFor
+\EndFor
+\EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\newpage
+.
+\newpage
+\section{Dynamic Programming 3}
+Here, we want to find path at some directed graph from $s$ to $t$, which is both short(small weighted) and has few edges. We'll define this as shortest reliable paths problem, which defined as follow. 
+\begin{defn}
+    Given a graph $G$ with edge lengths(weights) and two vertices $s, t$ and $k \in \mathbb{N}$ we want to find the shortest path from $s$ to $t$ that uses at most $k$ edges. 
+\end{defn}
+To solve this, it is clear that construct subproblem $dist(v, i)$ for $v \in V(G), i \leq k$, $dist(v, i)$ = the length of shortest(smallest weights) from $s$ to $v$, using exactly $i$ edges. We can find following recurrence relation for dynamic programming 
+\[dist(v, i) = \min_{(u, v) \in E(G)} \{dist(u, i-1) + l(u, v) \}\]
+Where the basis case is $\forall v \in V(G) \setminus \{s\}, dist(v, 0) = \infty$, and for $s$, $dist(s, 0) = 0$. \\
+But further, we want to find shortest paths between all pair of vertices. To that, when we using above algorithm, we must need $|V|$ times of applying above algorithm ( set $s$ be all vertices each once ) , and each algorithm needs $O(|V| \times |E|)$ times. It implies that we need $O(|V|^2|E|)$ time complexity, we'll now improve this. \\
+\begin{defn}
+    Let $V(G) = [n]$. $dist(i, j, k)$ = the length of the shortest path from $i$ to $j$, which only vertices in $[k]$ can be used as intermediate vertices. For initial, 
+    \[dist(i, j, 0) = \begin{cases}
+        l(i, j) & (i, j) \in E(G) \\
+        \infty & else
+    \end{cases}\]
+\end{defn}
+Here, we can suppose the following recurrence relation. 
+\[dist(i, j, k) = \min \{dist(i, j, k-1) , dist(i, k, k-1) + dist(k, j, k-1)\]
+Using this , construct following algorithm. 
+\begin{algorithm}
+\caption{Floyd-Warshall Algorithm}
+\begin{algorithmic}
+\Procedure{Floyd-Warshall}{$G = (V, E)$}
+\For{$i \gets 1$ to $n$}
+\For{$j \gets 1$ to $n$}
+\State $dist(i, j, 0) = \infty$
+\EndFor
+\EndFor
+\For{$\forall e = uv \in E$}
+\State $dist(u, v, 0) = l(u, v)$
+\EndFor
+\For{$k \gets 1$ to $n$}
+\For{$u \gets 1$ to $n$}
+\For{$v \gets 1$ to $n$}
+\State $dist(u, v, k) = \min \{ dist(u, v, k-1) , dist(u, k, k-1) + dist(k, v, k-1) \}$
+\EndFor
+\EndFor
+\EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\newpage
+For here, we'll consider algorithm for maximum independent set of vertices. This is interesting topics for graph theory. First, we'll see simple cases, when $G$ is tree graph. Actually, we can know that tree doesn't contain even cycle, and it implies that bipartite graph. However, in this course, doing as following. How can we construct this for dynamic programming? Suppose $I(r)$ be the function that sub-tree with root $r$, the maximum independent set number. Since all trees are bipartite, we can construct following recurrence relation
+\[I(u) = \max \bigg\{ 1 + \sum_{grandchildren ~of~u}I(x) , \sum_{children~of~u}I(x) \bigg\}\]
+Simplely, the runnding time is $O(|V| + |E|)$, and moreover, we don't need to using DP. \\
+Now, suppose the following problems. 
+\begin{defn}
+    Given $n$ cities ( vertices ) and the matrix ( adjacent matrix ) of weights $D = (d_{ij})$. Find the optimal walk that start and end both $1$, visit all other vertices exactly once, and has minimum total length. 
+\end{defn}
+Now let's construct following things. When we say $S \subseteq [n]$ be the set of vertices which includes $1$, and for $j \in S$, let's construct $C(S, j)$ be the length of the shortest path visiting each node in $S$ and ending at $j$. Then the recurrenc relation is following 
+\[C(S, j) = \min_{i \in S, i \neq j} \{ C(S \setminus \{j\} , i) + d_{ij} \}\]
+We can write down this algorithm as follow
+\begin{algorithm}
+\caption{TSP algorithm}
+\begin{algorithmic}
+\Procedure{TSP}{$G = ([n], E), D$}
+\State $C(\{1\}, 1) = 0$
+\For{$s \gets 2$ to $n$}
+\For{$\forall S \subseteq \{1, 2, \dots, n\} , |S| = s, 1 \in S$}
+\State $C(S, 1) = \infty$
+\For{$\forall j \in S, j \neq 1$}
+\State $C(S, j) = \min \{ C(S \setminus \{j\}, i) + d_{ij} \}, i \in S, i \neq j$
+\EndFor
+\EndFor
+\EndFor
+\State \Return $\min_j C([n], j) + d_{j1}$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+Here there are at most $2^n \times n$ subproblems, and each subproblems take $O(n)$ time. It implies that total time complexity of this algorithm is $O(n^2 2^n)$ \\
+\vspace{5mm}
+\begin{defn}
+    Coin change problem. Suppose that $D = \{d_1, d_2, \dots, d_k \}$ this is set of denominations , and our goal is find minimum number of coins for the making $n$ . Assume that , for guarantee of solution, 
+    \[d_1 > d_2 > \dots > d_k = 1\]
+    However, in this case, greedy algorithm doesn't works for all times. For example, 
+    \[D = \{25, 10, 1\}, n = 31 \imp 25 \times 1 + 1 \times 6 \imp 7\]
+    by greedy, but 
+    \[10 \times 3 + 1 \times 1 \imp 4\]
+    For optimal solution of this problem. 
+\end{defn}
+To resolve this, we must use dynamic programming here. Let's define $C(j)$ be the minimum number of coins, we need to make $j$ cents summation. We can easily find following recurrence relation, 
+\[C(j) = 1 + C(j-d_i)\]
+So, we can assume that 
+\[C(j) = \begin{cases}
+    \infty & j < 0\\
+    0 & j = 0\\
+    1 + \min_{1 \leq i \leq k} (C(j - d_i)) & j \geq 1
+\end{cases}\]
+We can write algorithm code for this. 
+\begin{algorithm}
+\caption{Coin-Change-Algorithm}
+\begin{algorithmic}
+\Procedure{Compute-Change}{$n, d, k$}
+\State $C(0) = 0$
+\For{$j \gets 1$ to $n$}
+\State $C(j) = \infty$
+\For{$i \gets 1$ to $k$}
+\If{$j \geq d_i$, $1 + C(j - d_i) < C(j)$}
+\State $C(j) \gets 1 + C(j - d_i)$
+\State $denom(j) = d_i$
+\EndIf
+\EndFor
+\EndFor
+\State \Return $c$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+For this, running time is $\Theta(nk)$. \\
+
+The knapsack problem is good example of difference. 0-1 knapsack problem, we can't divide some segment of items, (Fully include or not include). On the other hands, fractional knapsack problem, here we can take some fraction segment of item. We can prove following theorem. 
+\begin{thm}
+    Greedy algorithm works for fractional knapsack problem, however does not works for 0-1 knapsack problem. 
+\end{thm}
+\vspace{5mm}
+\begin{proof}
+    For fractional knapsack problem, we'll use greedy algorithm, for the $worth / weights = \frac{v_i}{w_i} = a_i$. Suppose that we've sorts non-increasing order for $a_i$, it is values per 1 unit weight.
+    \[a_1 \geq a_2 \geq \dots \geq a_k\]
+    Here, since we use greedy algorithm, and we can take fraction of some items, we can get following values. 
+    \[V = v_1 a_1 + v_2 a_2 + \dots + v_ka_k\]
+    Where 
+    \[v_1 + \dots + v_k = W\]
+    and $v_i = w_i$, when $v_1 + \dots + v_{i} \leq W$. By this way, we can change this problem into, choose $W$ items, with maximum values, where 
+    \[v_1 : w_1 , v_2 : w_2, \dots , v_k : w_k, a_1 \geq \dots \geq a_k\]
+    This is definition of greedy algorithm works, so clearly greedy algorithm holds for fractional knapsack problem. 
+\end{proof}
+\newpage
+\section{P, NP, NP-hard Problems}
+We say that, an algorithm is efficient when the running time is $O(n^c)$ for constant $c \in \mathbb{R}$. 
+It also means that some problem is solved quickly with this algorithm. However, not all problems have such algorithms. 
+For example, we can choose \textit{Circuit Satisfiability problem} here, suppose following problem. 
+\[ \textit{Circuit Satisfiability Problem} \]
+
+\vspace{4mm}
+For given circuit $C$, which is consisted with AND, OR, NOT gates. There are several inputs $x_1, x_2, \dots, x_m$. Here, 
+the problem is that 
+\[ \textit{CSP} := \begin{cases}
+    \text{YES} & \exists x_1, \dots, x_m \imp C(x_1, \dots, x_m) = <True> \\
+    \text{NO} & \text{else}
+\end{cases}\]
+However, if explicit inputs are given to us, we can compute the value $C(x_1, \dots, x_m)$ in polynomial time. 
+But since there are $2^m$ possible inputs, we can't check them all in polynomial time. So people believe that this problem is 
+NP problem. Here, we know that \textit{decision problem} meaning, its output is one of only YES(accept) or NO(reject).
+For those problems, we can define three classes for those problems. \\
+
+\begin{defn}
+    For any problem $p \in P$, we can solve (answering YES or NO) $p$ in polynomial time.  
+\end{defn}
+
+\begin{defn}
+    For any problem $n \in NP$, suppose that we have solution(example) $X$ that implies answer of $n$ is YES. 
+    Then, we can compute $n(X) = $ YES, in polynomial time. We often say that, $NP$ is problems s.t. solved by NTA.
+\end{defn}
+
+\begin{defn}
+    For any problem $cn \in $co-NP, suppose that we have counter example $X'$ that implies the 
+    answer of $cn$ is NO. Then we can compute $cn(X')$ is NO in polynomial time. 
+\end{defn}
+
+Actually as we've shown, $CSP$ is NP problem. Moreover it is trivial that P $\subseteq$ NP, and P $\subseteq$ co-NP. The famous 
+conjecture is that P = NP. Now we'll see more classes of decision problems, which is NP-hard, NP-easy, NP-complete. Let's see following definition of NP-hard problems. 
+
+\begin{defn}
+    We say that $\Pi$ is NP-hard problem, if and only if when we find polynomial time solution algorithm for $\Pi$, 
+    it implies that polynomial time algorithm for every NP problems, i.e. P = NP. 
+    \[ \Pi \text{ is NP-hard } \Leftrightarrow (\Pi \text{ can be solved in $O(n^c)$ } \rightarrow \text{P = NP}) \]
+
+\end{defn}
+This implies that, if $\Pi$ is NP-hard and P $\neq$ NP, $\Pi$ can't solved in polynomial time. This is reason why 
+many people suppose that P $\neq$ NP, since we can't solve $\Pi$, which we think it is NP-hard doesn't like solved in polynomial time. 
+Finally, with this, the definition of NP-complete is simple. 
+\begin{defn}
+    NP-complete = NP $\cap$ NP-hard. 
+\end{defn}
+However, we can't say that all NP-hard is NP. Since there are some decision problems such that 
+we can't solve with NTA in polynomial time. Acutally, the meaning that we can proof YES of NP problems in polynomial time, 
+we can solve that in polynomial time with NTA. It implies that we can solve all NP problems in exponential time. 
+We give one of well-known NP-complete problem here. 
+\begin{thm}
+    (Cook, Levin) \\
+    Circuit Satisfiability Problem is NP-complete. 
+\end{thm}
+\begin{proof}
+    (After I learn this part in CS322 , I'll append here. )
+\end{proof}
+\vspace{5mm}
+Now it's time to define more formally. We'll introduce some type of reductions, (if you want to understand, plz learn CS322) 
+in here, we just think that is just an encoding from one problem to another problem(mapping reduction, many-one reduction) or 
+using actually unknown-blackbox which solve one problem to solve another problem. (Turing reduction) 
+With formal definition of reduction, 
+\[ \Pi \in \text{NP-hard} \iff \forall \Pi' \in \text{NP}, \Pi' \leq_p \Pi\]
+Here, $\Pi' \leq \Pi$ means that we can find polynomial time reduction from $\Pi'$ to $\Pi$. Note that, 
+using blackbox of $\Pi$, we can construct polynomial time larger box for algorithm of $\Pi'$.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figure10.png}
+    \caption{Turing Reduction Example}
+\end{figure}
+Note that why this figure is valid. If we can construct such reduction structure, we can understand the 
+meaning of NP-hard definition. Since $\Pi \in $ NP-hard, we can construct this structure for every $\Pi' \in $ NP as our definition of NP-hard. 
+However, suppose that we can find algorithm for $\Pi$, which is solved polynomial time. Then, use those Turing machine as ? part of above blackbox. 
+Then, we can solve every $\Pi'$, i.e. NP problems in polynomial time, implies that P = NP. This reduction is also called oracle reduction 
+or Cook reduction. Note that every modern computer can be expressed by Turing machine, with polynomial encoding time. So 
+for convenience, we may use many of variants of Turing machines, i.e. Random Access, Many Tapes, Stayput, ... ( If you want to know this, take CS322) 
+\\
+Another reduction is many-one reduction(mapping reduction). This is encoding method. Suppose that 
+our main stream alphabet is $\Sigma = \{0, 1\}$. If there exists many-one reduction from $\Pi'$ to $\Pi$, it implies that 
+there exists polynomial time computable function $f : \Sigma^* \rightarrow \Sigma^*$ such that 
+\[ w \in \Pi' \iff f(w) \in \Pi \]   
+This implies that bijection between two different problem $\Pi', \Pi$. Here, we can apply same logic of reduction works. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figure11.png}
+    \caption{Many-one Reduction Example}
+\end{figure}
+
+\newpage 
+
+Here, we can know that Turing reduction is more Powerful, since we doesn't consider how to encoding. 
+Note that, NP is closure under many-one reduction. More strict condition needs in many-one reduction, since 
+we define valid encoding once, but Turing reduction is free. What this meaning? Understand this with UNSAT problem. 
+UNSAT problem is that, for given circuit $C$, the output is always false? If answer is NO and give some counter example, 
+it means that some $x$ such that $C(x)$ is True, we can proof this in polynomial time. So this is co-NP problem. However, we 
+know famous NP problem SAT. With blackbox for SAT, we can construct blackbox of UNSAT, by if SAT is YES for given $C$, UNSAT return NO, and vice versa. 
+So, there exists Turing reduction such that NP $\rightarrow$ co-NP, assume that not same. 
+\\
+Using this reduction methods, we can prove that some problems are NP-hard with well-known NP-hard problems. 
+We wrote down the notion for this above. 
+\[ \textit{To prove that A is NP-hard, reduce well-known NP-hard into A} \]
+Main goal is that assume $A$ is not NP-hard, then well-known NP-hard is also not NP-hard, contradiction. 
+Note that Cook-Levin theorem. This is well-known NP-hard problem. And now suppose that SAT problem. 
+We can translate circuit $C$ into some boolean equation for each segment of wires. 
+Note that these reduce needs only polynomial times. 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figure12.png}
+    \caption{Reduce CSP to SAT}
+\end{figure}
+Then, if we can solve SAT in polynomial time, we can also solve CSP in polynomial time, contradiction. 
+However, since SAT is clearly NP problem, so it is NP-complete. We'll collect statements that 
+what problems are NP hard, and NP-complete again and again. \\
+
+\begin{defn}
+    (3-SAT) \\
+    More formal definition of SAT. Boolean expressions of 3-SAT problem is Conjunctive Normal Form, defined by 
+    3-clause and conjunctions. 
+    \[ \text{3-Clause : } (x \vee y \vee z) , \text{ Conjunction : } \wedge \]
+    So, the example of 3-CNF is following 
+    \[ (x \vee y \vee z) \wedge (\alpha \vee \beta \vee \gamma) \wedge \dots \] 
+\end{defn}
+We'll prove that 3-SAT is NP-hard, by reduction from CSP to 3-SAT. Suppose that given circuit $C$, we'll construct 
+following polynomial time algorithm such that convert $C$ into 3-CNF boolean expression. 
+\\
+\hrule 
+.\\
+1. Make formal circuit $C'$, which all gates has only two input. This is easy. \\
+2. Write down circuit as formula, for each segment of wires. \\
+3. Make following convert, each segment is after-gate, so we can convert them into normal CNF first. \\
+\[ a = b \wedge c \longrightarrow (a \vee \overbar{b} \vee \overbar{c}) \wedge (\overbar{a} \vee b) \wedge (\overbar{a} \vee c) \]
+\[ a = b \vee c \longrightarrow (\overbar{a} \vee b \vee c) \wedge (a \vee \overbar{b}) \wedge (a \vee \overbar{c})\]
+\[ a = \overbar{b} \longrightarrow (a\vee b)\wedge (\overbar{a}\vee \overbar{b})\]
+4. Next, we convert this into 3-CNF again. 
+\[ a \longrightarrow (a\vee x \vee y)\wedge(a \vee \overbar{x}\vee y)\wedge (a \vee x \vee \overbar{y}) \wedge (a \vee \overbar{x}\vee \overbar{y}) \]
+\[ a \vee b \longrightarrow (a \vee b \vee x) \wedge (a \vee v \vee \overbar{x}) \]
+\hrule
+.\\
+This is valid reduction of CSP into 3-SAT in polynomial time convert. So, this implies that 
+3-SAT is also NP-Hard problem. 
+\newpage
+\section{Many NP-hard problems} 
+To show that some problem $A$ is NP-complete, we must show that 
+\begin{enumerate}
+    \item $A$ is NP, implies that we can prove that given instance is YES instance in polynomial time. 
+    \item $A$ is NP-hard, implies that we can reduce well-known NP-hard problem $B$ into $A$ in polynomial time, means that $B \leq_p A$
+    \begin{enumerate}
+        \item Here, in this course, we use mapping reduction. So, we show that there exists polynomial time computable function $f : \Sigma^* \rightarrow \Sigma^*$ such that 
+        $x$ is YES instance of $B$ if and only if $f(x)$ is YES instance of $A$ also. 
+        \item After define proper $f$ for (a), then we need to show that above claim is valid or not. ($x \in B$ if and only if $f(x) \in A$) 
+    \end{enumerate} 
+\end{enumerate}
+
+\vspace{5mm}
+
+Before starting showing many of NP-hard problems with reduction, note that there are 2 kinds of problem for us. 
+One is \textbf{Decision Problem} and another one is \textbf{Optimization Problem}. For decision problem, the only possible answer is 
+YES or NO. W.L.O.G. we use 1, 0 respectively. On the other hand, optimization problem, we want to find a feasible solution with best possible for given input. 
+Note that optimization is harder than decision. (For naive notion) This is because that, all decision problem can be reduce into optimization problems. Let's see many of NP-hard problems and 
+checking that those problem why NP-hard. 
+
+Note that following 2 lemmas. 
+
+\vspace{5mm}
+
+\begin{lem}
+    [Cook-Levin Theorem] Circuit Satisfiability Problem is NP-complete. 
+\end{lem}
+
+\vspace{2mm}
+
+\begin{cor}
+    SAT (3-SAT also) is NP-complete. 
+\end{cor}
+
+\begin{thm}
+    [Optimization] Find maximum independent set for given graph $G$ i.e. get $\alpha(G)$ is 
+    NP-hard(NP-complete also.)
+\end{thm}
+\vspace{4mm}
+\begin{proof}
+    \textbf{Claim} : 3-SAT $\leq_p$ IND-SET \\
+    First, we modify this problem into decision problem. We get $k \in \mathbb{N}$ also, then 
+    return YES if $\alpha(G) \geq k$ and NO , if not. We can construct following reduction algorithm from 3-SAT to IND-SET-Decision problem. 
+    \begin{enumerate}
+        \item First, for given input of 3-SAT, it maybe 3-CNF form. 
+        \item Then let's say $A$ be the list of alphabets which used in above 3-CNF. Note that $A$ admits repeatition of elements, i.e. bag.
+        \item Let the vertex set $V = A$. We construct edge set $E$ by following way, 
+            \[E = \{ a\overbar{a} | \forall a \in A \} \cup \{ ab | \forall a, b \text{ such that $a, b$ are in same clause}\}\]
+    \end{enumerate}  
+    Following is example figure of our construction. 
+    \newpage
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\linewidth]{Figure13.jpeg}
+        \caption{Example Construction}
+    \end{figure}
+    Note that each island construct clause $K_3$ structure. And red edges implies that complement connections. 
+    Now, let's the number of clause of given 3-CNF be $k$. We here claim that if $G = (V, E)$ which is defined above has 
+    $\alpha(G) = k$, if and only if given 3-CNF is satisfable. We'll argue that this is valid. 
+    \begin{enumerate}
+        \item[\textbf{Claim}] : independent set of $G$ implies that YES instance of given 3-SAT. 
+        \item Suppose the independent set $S$ of $G$. Since each clause is $K_3$ and all appear of complement alphabets of $s \in S$ are adjacent with $s$, it implies that every alphabets in $S$ is different alphabets(complement also) and does not contained in same clause. 
+        \item So, we can give them TRUE, without contradiction. However, it implies that we can give $k$ alphabets TRUE for each $k$ clauses of given 3-CNF, so it can be satisfy (return TRUE) 
+        \item[\textbf{Claim}] : YES instance of given 3-SAT, it is independent set of $G$. 
+        \item Conversely, choose TRUE alphabets of YES instance of 3-SAT. It must construct $k$ independent set of $G$.   
+    \end{enumerate}
+    And moreover, this reduction needs clearly polynomial time. Thus, IND-SET is NP-hard problem. 
+    However, checking that given vertex set is independent is easy, implies that IND-SET is NP problem. Both implies that 
+    IND-SET is NP-complete. 
+\end{proof}
+
+\vspace{5mm} 
+
+\begin{cor}
+    Find maximum clique for given graph $G$ i.e. get $\omega(G)$ is NP-hard. 
+\end{cor}
+\vspace{3mm}
+\begin{proof}
+    Note that maximum clique is maximum independent set of $\overbar{G}$. So this implies that 
+    $\omega(G) = \alpha(\overbar{G})$. So this is also NP-complete since both is same problem. However, 
+    for practice, we can prove this also using reduction from 3-SAT problem. \\
+    \textbf{Claim} : 3-SAT $\leq_p$ CLIQUE \\
+    We can construct same vertex set and edge set to above theorem. Let those graph be $H$. Then here, we just use 
+    $G = \overbar{H}$ instead of $H$ directly. Then here, it is easy to show that here implies that $k$ independent if and only if $k$ TRUE characters in each clause of 
+    $k$ YES instance of 3-SAT problem. 
+\end{proof}
+\vspace{5mm}
+\begin{thm}
+    Find minimum vertex cover for given graph $G$ i.e. get $\beta(G)$ is NP-hard. 
+    For who don't know what is vertex cover of graph, it is minimum subset $V'$ of $V(G)$ such that 
+    $\forall e \in E(G)$, $e$ is incident with at least one vertex of $V'$. 
+\end{thm}
+\vspace{5mm}
+We also modify this into decision problem, YES if $\beta(G) = k$, NO if not. 
+We'll show this using reduction from CLIQUE, \textbf{Corollary 18.0.4.} Let's see following lemma first.
+\begin{lem}
+    $\omega(G) = k$ if and only if $\beta(\overbar{G}) = n - k$
+\end{lem}
+\begin{proof}. \\
+
+    ($\omega(G) \leq n - \beta(\overbar{G})$) Suppose that $V' \subseteq V(G)$ construct maximum clique of $G$. Since this is maximum , 
+    $\forall v \in V(G) \setminus V'$ must not adjacent with at least one vertex of $V'$. (If not, we can expand into larger clique.) So, it implies that 
+    $\forall v \in V(\overbar{G}) - V'$ must adjacent with at least one vertex of $V'$ , and $V'$ construct independent set in $\overbar{G}$. So, it is clear that 
+    if we choose vertices $V(\overbar{G}) - V'$, it construct vertex cover of $\overbar{G}$. 
+    This implies that $\omega(G) \leq n - \beta(\overbar{G})$. \\
+
+    ($\omega(G) \geq n - \beta(\overbar{G})$) Suppose that $V' \subseteq V(\overbar{G})$ construct minimum vertex cover of $\overbar{G}$. 
+    It implies that, $\forall a, b \in V(\overbar{G}) \setminus V', ab \notin E(\overbar{G})$, it implies that $ab \in E(G)$. 
+    However, this directly implies that $V(G) - V'$ construct clique in $G$. So, $n - \beta(\overbar{G}) \leq \omega(G)$.  
+\end{proof}
+
+Using this lemma, we can prove \textbf{Theorem 18.0.5.} easily. We just convert given $G$ of input for CLIQUE problem into $\overbar{G}$ of input for vertex-cover problem. 
+
+Note that convert into complement graph just need $O(n)$ time complexity. 
+\\
+
+There are also another graph property, which is Hamiltonian. If $G$ has Hamiltonian path, then 
+there exists path $P$ such that travel all vertices of $G$ exactly once. If $G$ has Hamiltonian cycle, then 
+there exists such cycle. (travel all vertices exactly once) Our claim is following. 
+\begin{thm}
+    Decide that $G$ has Hamiltonian cycle is NP-complete. 
+\end{thm}
+Before this, we'll show that Hamiltonian cycle decision problem is same as Hamiltonian path problem. 
+\begin{lem}
+    Decision Hamiltonian cycle and Hamiltonian path are samely hard. 
+\end{lem}
+\begin{proof}
+    Let's define that HAM($G$) be the decision problem such that $G$ has Hamiltonian cycle or not. 
+    And, HAM-P($G ; s, t$) be the decision problem such that $G$ has Hamiltonian path from $s$ to $t$. 
+    \\
+    ($\rightarrow$) Suppose that there are problem HAM-P($G ; s, t$). Then we can construct following HAM probelm with 
+    new graph $G'$, defined by
+    \[G' = G + \{x\} + \{xs, xt\}\]
+    If HAM($G'$) is true, that implies $G'$ has Hamiltonian cycle, then the cycle must be
+    form of $ s \rightarrow x \rightarrow t \rightarrow \dots \rightarrow s$. Then, in $G$, we can find path $t \rightarrow \dots \rightarrow s$ , this is 
+    clearly Hamiltonian path. \\
+    ($\leftarrow$) Suppose that there are problem HAM($G$). Then, we just convert this problem into HAM-P 
+    with following way. 
+    \[\forall e = st \in E(G), \text{HAM-P($G - e ; s, t$)}\]
+    Since the number of edges are at most $\binom{n}{2} = O(n^2)$, this is polynomial reduction. 
+    However, remains are clear. 
+\end{proof}
+
+Now, we'll prove that HAM($G$) is NP-hard. (Since it is clearly NP) We'll reduce from VERTEX-COVER($G, k$) to HAM($G'$) by following way. 
+We'll construct $G'$, and show that $G$ has $\alpha(G) = k$ if and only if $G'$ has Hamiltonian cycle. 
+First, let's define gadget structure for each edge. 
+\[\forall e = uv \in E(G), \text{Construct following Edge-Gadget}\]
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Figure14.png}
+    \caption{Edge Gadget}
+\end{figure}
+
+Note that there are 3 ways to path all vertices. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Figure15.png}
+    \caption{3 ways to path}
+\end{figure}
+
+Note that these 3 paths have explicit meaning in $G$. Suppose that there exists $k$ vertex cover in $G$. Then there are selected $k$ vertices to be
+vertex cover such that cover all edges of $G$. Then, some edges will cover twice(vertex cover include both endpoints) and some edges once. 
+So we'll append $k$ new other vertices, which have meaning of such selected vertices, and 
+for all edges in $G$, construct above gadget and chain them. By this way, we can chain 
+all edge gadgets such that incident with each vertex, and make $k$ new vertices. Since writing is harder, so just plot following figure. 
+
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figure17.png}
+    \caption{Connect each gadgets}
+\end{figure}
+\newpage 
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figure18.png}
+    \caption{Construct $G'$}
+\end{figure}
+
+Then, each new(yellow 2 vertices) imitate vertex cover(such vertices). If there exists Hamiltonian cycle, it implies that selected $k$ vertices and cover all edges of $G$ in original graph. 
+Because we cover all vertices, implies that cover all edge gadgets, finally implies that in $G$, cover all edges. 
+So, HAM is NP-hard, so NP-complete problem. \\
+
+This also implies to other many problems, the last problem will be Traveling salesman problem. 
+We can convert HAM problem into TSP in polynomial time, by following way. 
+\[K_n = G + \overbar{G}, w : E(K_n) \rightarrow \{0, 1\}, w(e) = \begin{cases}
+    0 & e \in E(G) \\
+    1 & e \notin E(G)
+\end{cases}\]
+Here, TSP will return the minimum possible, if the answer is 0, implies that Hamiltonian cycle in $G$. 
+So, TSP is NP-hard. 
+
+
+\end{document}
